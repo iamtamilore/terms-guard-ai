@@ -831,6 +831,7 @@ PAGE_CSS = """
 }
 
 /* Score table */
+.corpus-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .corpus-table { width: 100%; border-collapse: collapse; margin-top: var(--space-4);
   font-size: var(--text-sm); }
 .corpus-table th {
@@ -1103,6 +1104,7 @@ def render_page(companies: list, snapshots_by_slug: dict, run_info: dict,
       confidence. Free NVIDIA NIM checks the confident candidates in both
       directions. Last fetched {today}.
     </p>
+    <div class="corpus-table-wrap">
     <table class="corpus-table">
       <thead>
         <tr>
@@ -1121,6 +1123,7 @@ def render_page(companies: list, snapshots_by_slug: dict, run_info: dict,
         {table_rows}
       </tbody>
     </table>
+    </div>
   </section>
 
   <section>
