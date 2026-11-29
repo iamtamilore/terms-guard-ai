@@ -20,6 +20,7 @@ Output: a tree under corpus/snapshots/ with one folder per company.
 """
 import argparse
 import datetime
+import datetime as dt
 import difflib
 import hashlib
 import json
@@ -247,12 +248,21 @@ def snapshot_one(company: dict, today: str, outdir: Path) -> dict:
             "fetched_at": today,
             "source": source,
             "url": company["url"],
+            "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "summary": summary,
             "non_ethical_points": result.get("non_ethical_points", []),
             "ethical_points": result.get("ethical_points", []),
             "unclear_points": result.get("unclear_points", []),
+            "verification": {
+                "enabled": bool(result.get("llm_verification_enabled")),
+                "endpoint": result.get("verification_endpoint", "none"),
+                "model": result.get("verification_model", "none"),
+                "error": result.get("verification_error"),
+                "lineage": result.get("verification_lineage", []),
+            },
         }, indent=2))
         print(f"    score: {summary['score']} ({summary['risk_level']})")
+        error_path.unlink(missing_ok=True)
     except Exception as e:
         error_path.write_text(f"score failed: {e}\n")
         return {"slug": slug, "ok": False, "reason": f"score: {e}"}
@@ -291,7 +301,11 @@ def snapshot_one(company: dict, today: str, outdir: Path) -> dict:
     return {
         "slug": slug,
         "ok": True,
+        "url": company["url"],
+        "source": source,
         "text_chars": len(text),
+        "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "verification": json.loads(json_path.read_text()).get("verification", {}),
         "score": summary["score"],
         "risk": summary["risk_level"],
         "flagged": summary["flagged_count"],
@@ -332,16 +346,26 @@ def main():
     ok = sum(1 for r in results if r["ok"])
     print(f"  done: {ok}/{len(results)} ok in {elapsed:.0f}s")
 
-    # Write a run summary at the corpus root for /build.py
+    # Write a run summary at the corpus root for /build.py. Fetch failures are
+    # visible outcomes, not silent omissions. Publication still stops when too
+    # few companies succeed for the sample to be useful.
     run_summary = {
         "date": today,
+        "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "elapsed_seconds": round(elapsed, 1),
         "ok_count": ok,
+        "failed_count": len(results) - ok,
         "total_count": len(results),
+        "verification": {
+            "endpoint": "nvidia_nim",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "cost_usd": 0.0,
+        },
         "results": results,
     }
     (SNAPSHOTS / "_latest.json").write_text(json.dumps(run_summary, indent=2))
-    return 0 if ok == len(results) else 1
+    minimum_ok = max(1, (len(results) * 2) // 3)
+    return 0 if ok >= minimum_ok else 1
 
 
 if __name__ == "__main__":

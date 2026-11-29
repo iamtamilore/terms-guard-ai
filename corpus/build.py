@@ -32,6 +32,9 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
+if str(HERE.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent))
+from corpus.nim_gateway import call_nim
 SNAPSHOTS = HERE / "snapshots"
 CONFIG = HERE / "snapshot.yml"
 
@@ -86,6 +89,8 @@ def load_company_snapshots(slug: str) -> list:
             "flagged_clauses": flagged_clauses,
             "cleared_clauses": cleared_clauses,
             "uncertain_clauses": data.get("unclear_points", []),
+            "text_sha256": data.get("text_sha256", ""),
+            "verification": data.get("verification", {}),
         })
 
     # Compute deltas against previous snapshot
@@ -232,59 +237,21 @@ def attr_escape(s):
 # ---------- LLM prose generation --------------------------------------------
 
 def call_llm(prompt: str, max_tokens: int = 600) -> str:
-    """Call the LLM gateway to write analyst prose. Returns the raw text.
-    Falls back to empty string on any failure (the build keeps going
-    with mechanical text instead of failing).
+    """Write analyst prose with the free NVIDIA NIM route.
 
-    The ask.py gateway emits several lines of routing metadata before
-    the actual model output. We strip everything from the start of the
-    response up to (and including) the first '[cache hit]', '[cache miss]',
-    or other routing marker that's followed by the actual content. The
-    heuristic: take everything AFTER the first occurrence of a routing
-    marker followed by a newline. As a safety net, if no marker is
-    found, we look for a known prose-pattern marker instead.
+    The build keeps going with mechanical prose if a call fails, but the run
+    validator treats a failed analyst call as a publication failure.
     """
     try:
-        cmd = [
-            "python3", str(Path.home() / ".llm" / "ask.py"),
-            "call", "draft", prompt,
-            "--model", "gpt-5.6-luna",
-            "--max-tokens", str(max_tokens),
-        ]
-        result = subprocess.run(
-            cmd, capture_output=True, text=True, timeout=60,
+        response = call_nim(
+            prompt,
+            task="termsguard_corpus_analyst_prose",
+            purpose="Write TermsGuard corpus analyst prose with free NVIDIA NIM",
+            max_tokens=max_tokens,
         )
-        if result.returncode != 0:
-            print(f"      LLM call failed (rc={result.returncode}): {result.stderr[:200]}")
-            return ""
-        out = result.stdout
-
-        # Strategy: find the LAST occurrence of a known gateway-marker
-        # followed by the actual content. The gateway emits one line per
-        # operation; the last such line is the most recent (the actual
-        # model call), and what follows it is the response.
-        markers = [
-            "[cache hit]",
-            "[cache miss]",
-            "[reasoning burn",
-            "[routing",
-            "[ledger",
-        ]
-        # Find the LAST occurrence of any marker
-        best_idx = -1
-        for m in markers:
-            idx = out.rfind(m)
-            if idx > best_idx:
-                best_idx = idx
-        if best_idx > 0:
-            # Take everything after the marker line
-            # Find the end of that line
-            newline_at = out.find("\n", best_idx)
-            if newline_at >= 0:
-                out = out[newline_at + 1:]
-        return out.strip()
-    except Exception as e:
-        print(f"      LLM call exception: {e}")
+        return response["text"]
+    except Exception as exc:
+        print(f"      NIM analyst call failed: {exc}")
         return ""
 
 
@@ -326,7 +293,8 @@ def render_methodology_note(snap: dict) -> str:
       article was attached to the flag. The score is the mean confidence of the
       <span class="mono">{flagged}</span> flagged clauses
       {f', most of them under <em>{html_escape(top_basis)}</em>' if top_basis and top_basis != 'no basis match' else ''}.
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
     </p>"""
 
 
@@ -1096,7 +1064,7 @@ def render_page(companies: list, snapshots_by_slug: dict, run_info: dict,
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta property="og:title" content="TermsGuard corpus · EU + Big Tech privacy tracker" />
-<meta property="og:description" content="A weekly snapshot of TermsGuard scores for 14 EU + Big Tech companies' privacy policies. Built by Taiwo Alabi." />
+<meta property="og:description" content="A weekly snapshot of TermsGuard scores for {len(companies)} EU + Big Tech companies' privacy policies, verified with free NVIDIA NIM. Built by Taiwo Alabi." />
 <meta property="og:type" content="website" />
 <title>TermsGuard corpus | Taiwo Alabi</title>
 <link rel="stylesheet" href="/assets/css/design-system.css">
@@ -1131,8 +1099,9 @@ def render_page(companies: list, snapshots_by_slug: dict, run_info: dict,
     <p style="color: var(--text-3); font-size: var(--text-sm); max-width: var(--content-max);">
       All {ok_count} companies with a successful fetch. Score is the mean cosine
       confidence of the policy's flagged (non-ethical) clauses, range
-      0-1. Higher means more concerning clauses with higher model
-      confidence. Last fetched {today}.
+      0-1. Higher means more concerning clauses with higher cosine
+      confidence. Free NVIDIA NIM checks the confident candidates in both
+      directions. Last fetched {today}.
     </p>
     <table class="corpus-table">
       <thead>

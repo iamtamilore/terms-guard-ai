@@ -36,6 +36,12 @@ from gdpr_clauses import (
     ETHICAL_TEXTS,
     NON_ETHICAL_TEXTS,
 )
+from corpus.nim_gateway import (
+    ENDPOINT as NIM_ENDPOINT,
+    MODEL as NIM_MODEL,
+    call_nim,
+    parse_json_array,
+)
 
 try:
     import feedback_log
@@ -61,13 +67,13 @@ semantic_model = SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')
 print(f"  ✅ MiniLM-L6-v2 loaded")
 
 # --- No local generation model ---
-# Summaries are now built deterministically from results, and clause verification uses the
-# Anthropic API (Haiku). No local LLM is loaded, which frees ~3 GB of disk and GPU memory.
+# Summaries are built deterministically from results. Clause verification uses
+# the free NVIDIA NIM route through ~/.llm/ask.py. No local LLM is loaded.
 USE_QWEN = False
 qwen_model = None
 qwen_tokenizer = None
 qwen_device = "cpu"
-print("  ✅ No local generation model (deterministic summary + Haiku API verification)")
+print("  ✅ No local generation model (deterministic summary + free NVIDIA NIM verification)")
 
 torch.set_num_threads(4)
 
@@ -447,40 +453,16 @@ def generate_summary(text_sample: str, gdpr_context: str = "") -> str:
 
 
 # ============================================
-# LLM VERIFICATION (Claude Haiku 4.5 via Anthropic API)
+# LLM VERIFICATION (free NVIDIA NIM through ask.py)
 # ============================================
-# Replaces local-model verification — the 1.5B model hallucinated articles and
-# blew the latency budget. Haiku understands clause meaning, returns guaranteed-valid
-# JSON via structured outputs, and runs in ~1s. Requires ANTHROPIC_API_KEY in the env.
-# If the SDK or key is missing, LLM_VERIFY_AVAILABLE stays False and the pipeline
-# falls back to cosine-only classification (never crashes).
-anthropic_client = None
-LLM_VERIFY_AVAILABLE = False
-_LLM_MODEL = "claude-haiku-4-5"
-_LLM_PROMPT_VERSION = "v4-2026-06-03"  # bump when _LLM_SYSTEM_PROMPT changes — logged per scan
-                                        # v2: added Art.8 children's-data / COPPA detection
-
-try:
-    import anthropic
-    from pydantic import BaseModel
-
-    class ClauseVerdict(BaseModel):
-        id: int
-        concern: bool
-        article: str
-        reason: str
-
-    class VerificationResult(BaseModel):
-        verdicts: list[ClauseVerdict]
-
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        anthropic_client = anthropic.Anthropic()
-        LLM_VERIFY_AVAILABLE = True
-        print(f"  ✅ LLM verification: {_LLM_MODEL} (Anthropic API)")
-    else:
-        print("  ℹ️  ANTHROPIC_API_KEY not set — LLM verification disabled (cosine-only fallback)")
-except ImportError:
-    print("  ℹ️  anthropic SDK not installed — LLM verification disabled (cosine-only fallback)")
+# The verifier asks for strict JSON and validates it locally. There is no paid
+# provider or paid fallback in this path. A failed NIM call is surfaced to the
+# caller and the deterministic cosine result remains the base layer.
+LLM_VERIFY_AVAILABLE = True
+_LLM_MODEL = NIM_MODEL
+_LLM_ENDPOINT = NIM_ENDPOINT
+_LLM_PROMPT_VERSION = "corpus-nim-v2-nemotron"  # bump when _LLM_SYSTEM_PROMPT changes
+print(f"  ✅ LLM verification: {_LLM_MODEL} ({_LLM_ENDPOINT}, $0.00)")
 
 
 _LLM_SYSTEM_PROMPT = """You are a GDPR and EU consumer-rights compliance analyst reviewing Terms & Conditions \
@@ -559,12 +541,10 @@ Examples:
 
 
 def verify_clauses_with_llm(candidates: list) -> dict:
-    """
-    One Claude Haiku call to verify whether each cosine-flagged non-ethical clause
-    is a GENUINE GDPR / consumer-rights concern or a false positive.
-    Uses structured outputs (Pydantic schema) so the response is guaranteed-valid JSON.
-    Returns {0-based-index: {"concern": bool, "article": str, "reason": str}}.
-    On any failure returns {} — caller falls back to cosine results. Never crashes.
+    """Verify clauses with one free NVIDIA NIM call.
+
+    Returns a map keyed by zero-based candidate index. ``__error__`` and
+    ``__lineage__`` are reserved records consumed by the caller.
     """
     if not LLM_VERIFY_AVAILABLE or not candidates:
         return {}
@@ -574,41 +554,34 @@ def verify_clauses_with_llm(candidates: list) -> dict:
             f'[{i + 1}] ({c.get("label", "non_ethical")}) "{c["text"][:300]}"'
             for i, c in enumerate(candidates)
         )
-        response = anthropic_client.messages.parse(
-            model=_LLM_MODEL,
-            max_tokens=2048,  # ~100 tokens/verdict headroom for up to 20 candidates
-            system=[{
-                "type": "text",
-                "text": _LLM_SYSTEM_PROMPT,
-                "cache_control": {"type": "ephemeral"},  # caches once prompt grows past the min prefix
-            }],
-            messages=[{"role": "user", "content": clause_lines}],
-            output_format=VerificationResult,
+        prompt = (
+            _LLM_SYSTEM_PROMPT
+            + "\n\nReview these clauses.\n"
+            + clause_lines
+            + "\n\nReply with a JSON array only. One object per clause, with keys "
+              "id (the number in brackets), concern (true or false), article "
+              "(string, may be empty) and reason (string)."
         )
-
-        result = response.parsed_output
-        if result is None:
-            print("  ⚠️  LLM verify: model refused or returned no parseable output")
-            return {}
-
-        verdicts = {}
-        for item in result.verdicts:
-            idx = item.id - 1  # 1-based prompt id → 0-based index
-            if 0 <= idx < len(candidates):
-                verdicts[idx] = {
-                    "concern": item.concern,
-                    "article": item.article.strip(),
-                    "reason": item.reason.strip()[:120],
-                }
+        response = call_nim(
+            prompt,
+            task="termsguard_corpus_clause_verification",
+            purpose="Verify TermsGuard corpus clauses with free NVIDIA NIM",
+            max_tokens=2048,
+        )
+        items = parse_json_array(response["text"])
+        verdicts = _verdicts_from_items(items, len(candidates))
+        if len(verdicts) != len(candidates):
+            missing = len(candidates) - len(verdicts)
+            return {
+                "__error__": f"NIM verdict count mismatch: expected {len(candidates)}, got {len(verdicts)}",
+                "__lineage__": [response["lineage"]],
+            }
+        verdicts["__lineage__"] = [response["lineage"]]
         return verdicts
 
     except Exception as exc:
-        print(f"  ⚠️  LLM verify failed ({type(exc).__name__}): {exc}")
-        # Surface it in the response. A silent fallback is how a broken
-        # verifier looks identical to a working one: the caller cannot tell
-        # the difference, and the app keeps showing cosine scores as if the
-        # model had ruled on them.
-        return {"__error__": f"{type(exc).__name__}: {exc}"}
+        print(f"  ⚠️  NIM verify failed ({type(exc).__name__}): {exc}")
+        return {"__error__": f"NIM {type(exc).__name__}: {exc}"}
 
 
 
@@ -674,167 +647,11 @@ def _verdicts_from_items(items, n_candidates: int) -> dict:
 
 
 # ============================================
-# GATEWAY FALLBACK VERIFIER
+# CLAUSE VERIFICATION PLUMBING
 # ============================================
-# The direct Anthropic key can be present and still unusable, which is what
-# happened here: the key had no credit, so every call came back 400 and the
-# app fell through to cosine scores while still reporting that the model had
-# verified them. This path asks the same model through the kie.ai gateway and
-# asks for JSON in the prompt, so it needs no structured-output support.
-GATEWAY_URL = "https://api.kie.ai/claude/v1/messages"
-GATEWAY_MODEL = "claude-haiku-4-5"
-# Used if the first model is unavailable. It is a larger model, so it costs
-# more, but the verifier only runs on the handful of clauses a reader will
-# actually look at.
-GATEWAY_MODEL_FALLBACK = "claude-sonnet-5-5"
-OPENROUTER_MODEL = "google/gemini-3.1-pro-preview"
-GATEWAY_KEY = os.environ.get("KIE_API_KEY", "").strip()
-GATEWAY_AVAILABLE = bool(GATEWAY_KEY)
+# The corpus route has no paid fallback. The NIM verifier above is the only
+# model-verification path used by the scheduled corpus pipeline.
 
-
-def _gateway_key() -> str:
-    """The gateway key from the environment, or from the local .env if set there."""
-    if GATEWAY_KEY:
-        return GATEWAY_KEY
-    for path in (Path.home() / "Desktop/NCI/2ND/Machine Learning/CA2_mullay_qa/.env",):
-        try:
-            if path.exists():
-                for line in path.read_text().splitlines():
-                    if line.startswith("KIE_API_KEY"):
-                        return line.split("=", 1)[1].strip().strip('"').strip("'")
-        except Exception:
-            pass
-    return ""
-
-
-def verify_clauses_with_gateway(candidates: list) -> dict:
-    """
-    Ask the verification model for a JSON verdict per clause over the kie.ai
-    gateway. Returns the same shape as verify_clauses_with_llm: a dict keyed by
-    0-based index, with "concern", "article" and "reason".
-    """
-    if not candidates or not _gateway_key():
-        return {}
-    import urllib.request as _urlreq
-
-    payload = {
-        "model": GATEWAY_MODEL,
-        "max_tokens": 2048,
-        "stream": False,
-        "system": _LLM_SYSTEM_PROMPT,
-        "messages": [{"role": "user", "content": "\n".join(
-            f'[{i + 1}] ({c.get("label", "non_ethical")}) "{c["text"][:300]}"'
-            for i, c in enumerate(candidates)
-        ) + "\n\nReply with a JSON array only. One object per clause, "
-          "with keys id (the number in brackets), concern (true or false), "
-          "article (string, may be empty) and reason (string)."}],
-    }
-    # The gateway is shared and can be briefly rate limited. Retry a couple of
-    # times with a backoff, and fall back to a second model, because losing the
-    # verifier to a transient 429 is a worse outcome than a slightly slower
-    # answer.
-    import time as _time
-    last_error = None
-    for attempt, model in enumerate((GATEWAY_MODEL, GATEWAY_MODEL_FALLBACK)):
-        if attempt:
-            _time.sleep(2.5 * attempt)
-        payload["model"] = model
-        req = _urlreq.Request(
-            GATEWAY_URL,
-            data=json.dumps(payload).encode(),
-            headers={"Authorization": "Bearer " + _gateway_key(), "Content-Type": "application/json"},
-        )
-        try:
-            with _urlreq.urlopen(req, timeout=120) as resp:
-                d = json.loads(resp.read())
-            last_error = None
-            break
-        except Exception as exc:
-            last_error = exc
-            print(f"  ⚠️  gateway verify failed on {model} ({type(exc).__name__}): {exc}")
-    if last_error is not None:
-        return {"__error__": f"gateway {type(last_error).__name__}: {last_error}"}
-
-    blocks = d.get("content")
-    text = ("".join(b.get("text", "") for b in blocks if isinstance(b, dict))
-            if isinstance(blocks, list) else (blocks or ""))
-    start = text.find("[")
-    end = text.rfind("]")
-    if start < 0 or end <= start:
-        print("  ⚠️  gateway verify: no JSON array in the reply")
-        return {"__error__": "gateway returned no JSON array"}
-    try:
-        items = json.loads(text[start:end + 1])
-    except Exception as exc:
-        print(f"  ⚠️  gateway verify: unparseable JSON ({type(exc).__name__})")
-        return {"__error__": f"gateway unparseable JSON: {exc}"}
-
-    verdicts = _verdicts_from_items(items, len(candidates))
-    return verdicts
-
-
-def _openrouter_key() -> str:
-    """The OpenRouter key, if one is available in this environment."""
-    path = Path.home() / ".config/newtazer/openrouter.key"
-    if path.exists():
-        return path.read_text().strip()
-    return os.environ.get("OPENROUTER_API_KEY", "").strip()
-
-
-def verify_clauses_with_openrouter(candidates: list) -> dict:
-    """
-    Third route for the verifier: OpenRouter, plain chat completions, JSON
-    asked for in the prompt. Used when the direct Anthropic key and the
-    kie.ai gateway both fail, which happens when the key has no credit or the
-    gateway is briefly rate limited.
-    """
-    key = _openrouter_key()
-    if not candidates or not key:
-        return {}
-    import urllib.request as _urlreq
-
-    payload = {
-        "model": OPENROUTER_MODEL,
-        "max_tokens": 2048,
-        "messages": [
-            {"role": "system", "content": _LLM_SYSTEM_PROMPT},
-            {"role": "user", "content": "\n".join(
-                f'[{i + 1}] ({c.get("label", "non_ethical")}) "{c["text"][:300]}"'
-                for i, c in enumerate(candidates)
-            ) + "\n\nReply with a JSON array only. One object per clause, "
-              "with keys id (the number in brackets), concern (true or false), "
-              "article (string, may be empty) and reason (string)."},
-        ],
-    }
-    req = _urlreq.Request(
-        "https://openrouter.ai/api/v1/chat/completions",
-        data=json.dumps(payload).encode(),
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-    )
-    try:
-        with _urlreq.urlopen(req, timeout=120) as resp:
-            d = json.loads(resp.read())
-    except Exception as exc:
-        print(f"  ⚠️  openrouter verify failed ({type(exc).__name__}): {exc}")
-        return {"__error__": f"openrouter {type(exc).__name__}: {exc}"}
-
-    try:
-        text = d["choices"][0]["message"]["content"]
-    except Exception:
-        text = ""
-    if not text:
-        return {"__error__": "openrouter returned no content"}
-    start = text.find("[")
-    end = text.rfind("]")
-    if start < 0 or end <= start:
-        return {"__error__": "openrouter returned no JSON array"}
-    try:
-        items = json.loads(text[start:end + 1])
-    except Exception as exc:
-        return {"__error__": f"openrouter unparseable JSON: {exc}"}
-
-    verdicts = _verdicts_from_items(items, len(candidates))
-    return verdicts
 
 # ============================================
 # CLAUSE QUALITY FILTER
@@ -992,6 +809,7 @@ def process_text():
     _llm_enabled = LLM_VERIFY and LLM_VERIFY_AVAILABLE and bool(_candidates or _protective_candidates)
     _verify_error = None
     _verify_source = "none"
+    _verify_lineage = []
 
     if _llm_enabled:
         # One batched call. Candidates carry their cosine label so the verifier
@@ -1000,17 +818,8 @@ def process_text():
         _batch = _candidates + _protective_candidates
         verdicts = verify_clauses_with_llm(_batch)
         _verify_error = verdicts.pop("__error__", None)
-        if _verify_error and GATEWAY_AVAILABLE:
-            # The direct key failed. Try the gateway before giving up, because
-            # a working verifier and none at all are very different products.
-            print("  ↪ retrying the verifier through the kie.ai gateway")
-            verdicts = verify_clauses_with_gateway(_batch)
-            _verify_error = verdicts.pop("__error__", None)
-        if _verify_error and _openrouter_key():
-            print("  ↪ retrying the verifier through OpenRouter")
-            verdicts = verify_clauses_with_openrouter(_batch)
-            _verify_error = verdicts.pop("__error__", None)
-        _verify_source = "anthropic" if (verdicts and not _verify_error) else "none"
+        _verify_lineage = verdicts.pop("__lineage__", [])
+        _verify_source = NIM_ENDPOINT if (verdicts and not _verify_error) else "none"
         dismissed_texts = set()
         overturned_texts = set()
 
@@ -1170,6 +979,8 @@ def process_text():
         "verification_source": _verify_source,
         "generation_model": "none (deterministic summary)",
         "verification_model": _LLM_MODEL if (_llm_enabled and not _verify_error) else "none",
+        "verification_endpoint": _LLM_ENDPOINT if (_llm_enabled and not _verify_error) else "none",
+        "verification_lineage": _verify_lineage,
         "classification_method": (
             "gdpr_semantic_cosine_similarity + llm_verify"
             if (_llm_enabled and not _verify_error)
