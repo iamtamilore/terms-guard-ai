@@ -1,0 +1,24 @@
+{
+  "run_id": "2026-11-29T064949Z",
+  "status": "failed",
+  "started_at": "2026-11-29T06:49:49.612346+00:00",
+  "date": "2026-11-29",
+  "source_repo": "/home/newtazer/terms-guard-space",
+  "site_repo": "/home/newtazer/site-build",
+  "model": {
+    "endpoint": "nvidia_nim",
+    "name": "minimaxai/minimax-m3.1-flash",
+    "cost_usd": 0.0,
+    "prompt_version": "corpus-nim-v1"
+  },
+  "gpu_preflight": {
+    "gpu_free_mib": 5413,
+    "gpu_used_mib": 392,
+    "gpu_total_mib": 6144,
+    "compute_apps": [
+      "2497, /usr/bin/python3, 212"
+    ]
+  },
+  "error": "RuntimeError: snapshot stage failed with exit 1; see snapshot.log",
+  "completed_at": "2026-11-29T06:51:15.952705+00:00"
+}

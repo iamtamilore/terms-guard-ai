@@ -138,6 +138,16 @@ def commit_source(run_dir: Path, date: str) -> str | None:
     return git("rev-parse", "HEAD")
 
 
+def commit_lineage(run_dir: Path) -> str:
+    """Commit the final post-deployment manifest so the tracked run is clean."""
+    git("add", "--", str(run_dir.relative_to(ROOT)))
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
+        return git("rev-parse", "HEAD")
+    git("commit", "-m", f"corpus: record refresh lineage for {run_dir.name}")
+    git("push", "origin", "HEAD")
+    return git("rev-parse", "HEAD")
+
+
 def publish_site(date: str, summary: dict) -> str:
     target = SITE / "corpus" / "_latest_run.json"
     public = {
@@ -252,6 +262,8 @@ def main() -> int:
 
         manifest["completed_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
         (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        if manifest.get("status") == "published":
+            manifest["lineage_commit"] = commit_lineage(run_dir)
         runtime_dir = STATE / run_id
         runtime_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy2(run_dir / "manifest.json", runtime_dir / "manifest.json")

@@ -1,6 +1,6 @@
 {
   "run_id": "2026-11-29T080144Z",
-  "status": "running",
+  "status": "failed",
   "started_at": "2026-11-29T08:01:44.081578+00:00",
   "date": "2026-11-29",
   "source_repo": "/home/newtazer/terms-guard-space",
@@ -2675,5 +2675,7 @@
   "validation": {
     "ok": true,
     "errors": []
-  }
+  },
+  "error": "RuntimeError: git push origin HEAD failed: To https://github.com/iamtamilore/terms-guard-ai.git\n ! [rejected]        HEAD -> master (fetch first)\nerror: failed to push some refs to 'https://github.com/iamtamilore/terms-guard-ai.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+  "completed_at": "2026-11-29T08:03:46.324620+00:00"
 }
