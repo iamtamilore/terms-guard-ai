@@ -2,7 +2,7 @@
   "fetched_at": "2026-11-29",
   "source": "https://www.booking.com/content/privacy.html",
   "url": "https://www.booking.com/content/privacy.html",
-  "text_sha256": "4c771415d2c6a5f150917a188fbea5a6d89704634bc9b1de41f31c66181fc1ba",
+  "text_sha256": "a1b531305ee3d1e051711f96fcdb19cfeb696b3f7ec6bf01c301cf24d5ce2030",
   "summary": {
     "risk_level": "Medium",
     "clauses_analyzed": 475,
@@ -4856,7 +4856,7 @@
         "prompt_version": "corpus-nim-v2-nemotron",
         "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
         "response_chars": 2962,
-        "started_at": "2026-11-29T08:03:22.969363+00:00",
+        "started_at": "2026-11-29T08:06:29.906117+00:00",
         "task": "termsguard_corpus_clause_verification",
         "usage": {
           "_finish_reason": "stop",
