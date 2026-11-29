@@ -24,7 +24,6 @@ import difflib
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -1201,9 +1200,9 @@ def main():
     else:
         SITE_CORPUS.mkdir(parents=True, exist_ok=True)
         (SITE_CORPUS / "index.html").write_text(html)
-        # Copy the latest_run summary too for reference
-        if latest_run_path.exists():
-            shutil.copy(latest_run_path, SITE_CORPUS / "_latest_run.json")
+        # The public run summary is written by corpus/refresh.py after all
+        # validation. The private _latest.json contains source hashes and
+        # model-call lineage and must not be copied into the public repo.
         ok = sum(1 for v in snapshots_by_slug.values() if v)
         print(f"  wrote {SITE_CORPUS / 'index.html'} ({len(html)} bytes)")
         print(f"  {ok}/{len(companies)} companies have snapshots")
