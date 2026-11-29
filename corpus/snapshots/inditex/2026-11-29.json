@@ -1,0 +1,135 @@
+{
+  "fetched_at": "2026-11-29",
+  "source": "https://www.inditex.com/itxcomweb/es/legal/privacy-policy",
+  "url": "https://www.inditex.com/itxcomweb/es/legal/privacy-policy",
+  "text_sha256": "ad18c425b021d806c2d3bbe1dfcd2dfa42afdf87f86a874651e9ce112ccea865",
+  "summary": {
+    "risk_level": "Unknown",
+    "clauses_analyzed": 7,
+    "flagged_count": 0,
+    "cleared_count": 0,
+    "uncertain_count": 7,
+    "avg_flagged_confidence": 0.0,
+    "avg_cleared_confidence": 0.0,
+    "score": 0.0,
+    "summary": "Unknown risk: no high-confidence concerns flagged across 7 clauses. Review the source terms to confirm.",
+    "classification_method": "gdpr_semantic_cosine_similarity + llm_verify",
+    "processing_seconds": 0,
+    "changed_lines": 2,
+    "prior_snapshot": "2026-10-29"
+  },
+  "non_ethical_points": [],
+  "ethical_points": [],
+  "unclear_points": [
+    {
+      "citation_status": "weak",
+      "confidence": 0.28,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "Our heritage and performance set the foundation for infinite possibilities, collaborations and positive impact to come."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.23,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "We\u2019ve made it our mission to ensure every member of our worldwide team feels seen, inspired, and empowered."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.22,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "Your Inditex career is more than a job\u2014it\u2019s a source of passion and endless possibility."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.2,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "Looking back inspires us to look forward."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.2,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "See how we\u2019re working to bring beautiful, consciously-crafted fashion to everyone, everywhere."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.13,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "Inditex started with the ambition to make fashionable, quality and life-enhancing clothes for people."
+    },
+    {
+      "citation_status": "llm_dismissed",
+      "confidence": 0.37,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "non_ethical",
+      "llm_article": "",
+      "llm_concern": false,
+      "llm_dismissed": true,
+      "llm_reason": "Generic commercial statement; not about data protection",
+      "reasoning": "Classified via semantic analysis",
+      "text": "A company can make things\u2014but it takes a community to change things."
+    }
+  ],
+  "verification": {
+    "enabled": true,
+    "endpoint": "nvidia_nim",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "error": null,
+    "lineage": [
+      {
+        "cache_path": "/home/newtazer/.llm/cache/04414dc1cce5edd276676c6c35d34174a5c1c619bba80e902990998f5ec9a974.json",
+        "cost_usd": 0.0,
+        "endpoint": "nvidia_nim",
+        "gateway_output": "[daily headroom: $0.3448 spent today, $7.6551 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic commercial statement; not about data protection\"   } ]\n[137 chars total, full response cached at /home/newtazer/.llm/cache/04414dc1cce5edd276676c6c35d34174a5c1c619bba80e902990998f5ec9a974.json]\n\n",
+        "job": "research",
+        "ledger_id": null,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "ok": true,
+        "prompt_version": "corpus-nim-v2-nemotron",
+        "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
+        "response_chars": 137,
+        "started_at": "2026-11-29T08:03:14.778199+00:00",
+        "task": "termsguard_corpus_clause_verification",
+        "usage": {
+          "_finish_reason": "stop",
+          "_raw_reasoning_field": false,
+          "completion_tokens": 40,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 1316,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1356
+        }
+      }
+    ]
+  }
+}

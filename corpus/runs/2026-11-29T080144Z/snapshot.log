@@ -1,0 +1,219 @@
+  TermsGuard corpus snapshot, 2026-11-29
+  24 companies to process
+
+  [google] fetching https://policies.google.com/privacy
+    text: 91907 chars (source: https://policies.google.com/privacy)
+=======================================================
+  TERMS GUARD AI — loading models ...
+=======================================================
+  ✅ MiniLM-L6-v2 loaded
+  ✅ No local generation model (deterministic summary + free NVIDIA NIM verification)
+  ✅ GDPR knowledge base: 550 vectors, 550 chunks
+  ✅ All models ready in 3.2s
+=======================================================
+  ✅ LLM verification: nvidia/nemotron-3.5-super-vl-120b-a12b (nvidia_nim, $0.00)
+  ⏱ LLM verify: dismissed 6/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 1.3s | verify: 0.15s | total: 1.45s
+    score: 0.523 (Medium)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [1/24] google: ok
+
+  [meta] fetching https://www.facebook.com/help/325807682359234
+  [2/24] meta: too little text: 20 chars
+
+  [apple] fetching https://www.apple.com/legal/privacy/
+    text: 530 chars (source: https://www.apple.com/legal/privacy/)
+  ⏱ LLM verify: dismissed 2/2 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.03s | verify: 0.15s | total: 0.18s
+    score: 0.0 (Low)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [3/24] apple: ok
+
+  [microsoft] fetching https://privacy.microsoft.com/privacystatement
+    text: 211156 chars (source: https://privacy.microsoft.com/privacystatement)
+  ⏱ LLM verify: dismissed 3/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 3.5s | verify: 0.16s | total: 3.67s
+    score: 0.523 (Medium)
+    diff: +43 -67 lines (vs 2026-10-29)
+  [4/24] microsoft: ok
+
+  [amazon] fetching https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010
+      fetch attempt 1 failed: HTTPError; sleeping 3s before retry
+      fetch attempt 2 failed: HTTPError; sleeping 6s before retry
+    text: 23989 chars (source: https://web.archive.org/web/0/https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010)
+  ⏱ LLM verify: dismissed 3/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.43s | verify: 0.15s | total: 0.58s
+    score: 0.517 (Medium)
+    diff: +446 -571 lines (vs 2026-10-29)
+  [5/24] amazon: ok
+
+  [tiktok] fetching https://www.tiktok.com/legal/privacy-policy?lang=en
+    text: 46796 chars (source: https://www.tiktok.com/legal/privacy-policy?lang=en)
+  ⏱ LLM verify: dismissed 1/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.87s | verify: 0.15s | total: 1.02s
+    score: 0.539 (Medium)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [6/24] tiktok: ok
+
+  [deutsche-bank] fetching https://www.db.com/legal-resources/privacy-notice?language_id=1
+    text: 11026 chars (source: https://www.db.com/legal-resources/privacy-notice?language_id=1)
+  ⏱ LLM verify: dismissed 6/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.18s | verify: 0.14s | total: 0.32s
+    score: 0.507 (Low)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [7/24] deutsche-bank: ok
+
+  [ing] fetching https://www.ing.com/Privacy-Statement.htm
+      fetch attempt 1 failed: HTTPError; sleeping 3s before retry
+      fetch attempt 2 failed: HTTPError; sleeping 6s before retry
+    text: 4745 chars (source: https://web.archive.org/web/0/https://www.ing.com/Privacy-Statement.htm)
+  ⏱ LLM verify: dismissed 4/7 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.03s | verify: 0.14s | total: 0.17s
+    score: 0.623 (Medium)
+    diff: +127 -1 lines (vs 2026-10-29.error)
+  [8/24] ing: ok
+
+  [unicredit] fetching https://www.unicredit.eu/privacy
+    text: 7463 chars (source: https://www.unicredit.eu/privacy)
+  ⏱ LLM verify: dismissed 2/3 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.02s | verify: 0.14s | total: 0.16s
+    score: 0.63 (Medium)
+    diff: +1375 -867 lines (vs 2026-10-29)
+  [9/24] unicredit: ok
+
+  [rabobank] fetching https://www.rabobank.com/privacy
+    text: 17526 chars (source: https://www.rabobank.com/privacy)
+  ⏱ LLM verify: dismissed 7/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.44s | verify: 0.16s | total: 0.59s
+    score: 0.516 (Medium)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [10/24] rabobank: ok
+
+  [allianz] fetching https://www.allianz.com/en/privacy-statement.html
+      fetch attempt 1 failed: HTTPError; sleeping 3s before retry
+      fetch attempt 2 failed: HTTPError; sleeping 6s before retry
+    text: 29592 chars (source: https://web.archive.org/web/0/https://www.allianz.com/en/privacy-statement.html)
+  ⏱ LLM verify: dismissed 6/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.23s | verify: 0.15s | total: 0.37s
+    score: 0.494 (Medium)
+    diff: +3 -3 lines (vs 2026-10-29)
+  [11/24] allianz: ok
+
+  [axa] fetching https://www.axa.com/en/privacy-policy
+    text: 6869 chars (source: https://www.axa.com/en/privacy-policy)
+  ⏱ LLM verify: dismissed 3/3 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.07s | verify: 0.15s | total: 0.22s
+    score: 0.0 (Low)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [12/24] axa: ok
+
+  [ikea] fetching https://www.ikea.com/global/en/legal/privacy-cookie-statement/
+    text: 47707 chars (source: https://www.ikea.com/global/en/legal/privacy-cookie-statement/)
+  ⏱ LLM verify: dismissed 6/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.84s | verify: 0.15s | total: 0.99s
+    score: 0.531 (Medium)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [13/24] ikea: ok
+
+  [hm] fetching https://hmgroup.com/data-privacy-notice
+      fetch attempt 1 failed: HTTPError; sleeping 3s before retry
+      fetch attempt 2 failed: HTTPError; sleeping 6s before retry
+      fetch attempt 1 failed: HTTPError; sleeping 3s before retry
+      fetch attempt 2 failed: HTTPError; sleeping 6s before retry
+  [14/24] hm: fetch: live fetch failed: 404 Client Error: Not Found for url: https://hmgroup.com/data-privacy-notice; wayback fetch failed: 404 Client Error: NOT FOUND for url: https://web.archive.org/web/0/https://hmgroup.com/data-privacy-notice
+
+  [inditex] fetching https://www.inditex.com/itxcomweb/es/legal/privacy-policy
+    text: 1725 chars (source: https://www.inditex.com/itxcomweb/es/legal/privacy-policy)
+  ⏱ LLM verify: dismissed 1/1 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.02s | verify: 0.15s | total: 0.16s
+    score: 0.0 (Unknown)
+    diff: +2 -0 lines (vs 2026-10-29)
+  [15/24] inditex: ok
+
+  [decathlon] fetching https://www.decathlon.com/policies/privacy-policy
+    text: 16115 chars (source: https://www.decathlon.com/policies/privacy-policy)
+  ⏱ LLM verify: dismissed 5/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.42s | verify: 0.14s | total: 0.56s
+    score: 0.587 (Medium)
+    diff: +21 -15 lines (vs 2026-10-29)
+  [16/24] decathlon: ok
+
+  [sap] fetching https://www.sap.com/about/legal/privacy.html
+    text: 67255 chars (source: https://www.sap.com/about/legal/privacy.html)
+  ⏱ LLM verify: dismissed 4/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 1.02s | verify: 0.15s | total: 1.17s
+    score: 0.536 (Medium)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [17/24] sap: ok
+
+  [spotify] fetching https://www.spotify.com/legal/privacy-policy/
+    text: 43636 chars (source: https://www.spotify.com/legal/privacy-policy/)
+  ⏱ LLM verify: dismissed 0/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.93s | verify: 0.19s | total: 1.12s
+    score: 0.529 (Medium)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [18/24] spotify: ok
+
+  [deutsche-telekom] fetching https://www.telekom.com/en/general/data-protection-information
+    text: 33045 chars (source: https://www.telekom.com/en/general/data-protection-information)
+  ⏱ LLM verify: dismissed 4/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.44s | verify: 0.18s | total: 0.62s
+    score: 0.525 (Medium)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [19/24] deutsche-telekom: ok
+
+  [vodafone] fetching https://www.vodafone.com/site-services/privacy-and-cookies
+    text: 16654 chars (source: https://www.vodafone.com/site-services/privacy-and-cookies)
+  ⏱ LLM verify: dismissed 5/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.33s | verify: 0.15s | total: 0.48s
+    score: 0.57 (Medium)
+    diff: +240 -226 lines (vs 2026-10-29)
+  [20/24] vodafone: ok
+
+  [booking] fetching https://www.booking.com/content/privacy.html
+    text: 77616 chars (source: https://www.booking.com/content/privacy.html)
+  ⏱ LLM verify: dismissed 1/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 1.06s | verify: 0.16s | total: 1.23s
+    score: 0.511 (Medium)
+    diff: +54 -20 lines (vs 2026-10-29)
+  [21/24] booking: ok
+
+  [telefonica] fetching https://www.telefonica.com/en/privacy-policy
+    text: 19588 chars (source: https://www.telefonica.com/en/privacy-policy)
+  ⏱ LLM verify: dismissed 9/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.4s | verify: 0.17s | total: 0.57s
+    score: 0.44 (Low)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [22/24] telefonica: ok
+
+  [orange] fetching https://www.orange.com/en/privacy-policy
+      fetch attempt 1 failed: HTTPError; sleeping 3s before retry
+      fetch attempt 2 failed: HTTPError; sleeping 6s before retry
+    text: 2372 chars (source: https://web.archive.org/web/0/https://www.orange.com/en/privacy-policy)
+  ⏱ LLM verify: dismissed 1/3 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.04s | verify: 0.15s | total: 0.19s
+    score: 0.593 (Medium)
+    diff: +70 -1 lines (vs 2026-10-29.error)
+  [23/24] orange: ok
+
+  [adyen] fetching https://www.adyen.com/privacy-policy
+    text: 13610 chars (source: https://www.adyen.com/privacy-policy)
+  ⏱ LLM verify: dismissed 4/10 candidates
+  ⏱ Phases — summary: 0.0s | cosine: 0.36s | verify: 0.17s | total: 0.53s
+    score: 0.506 (Medium)
+    diff: +0 -0 lines (vs 2026-10-29)
+  [24/24] adyen: ok
+
+  done: 22/24 ok in 115s
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 19672.74it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m

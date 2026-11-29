@@ -1,0 +1,143 @@
+{
+  "fetched_at": "2026-11-29",
+  "source": "https://www.apple.com/legal/privacy/",
+  "url": "https://www.apple.com/legal/privacy/",
+  "text_sha256": "56fcaca8db45f59527951427208b3afcd9c0a78d653593b252a8a4aa4801b479",
+  "summary": {
+    "risk_level": "Low",
+    "clauses_analyzed": 7,
+    "flagged_count": 0,
+    "cleared_count": 1,
+    "uncertain_count": 6,
+    "avg_flagged_confidence": 0.0,
+    "avg_cleared_confidence": 0.49,
+    "score": 0.0,
+    "summary": "Low risk: no high-confidence concerns flagged across 7 clauses. Review the source terms to confirm.",
+    "classification_method": "gdpr_semantic_cosine_similarity + llm_verify",
+    "processing_seconds": 0,
+    "changed_lines": 0,
+    "prior_snapshot": "2026-10-29"
+  },
+  "non_ethical_points": [],
+  "ethical_points": [
+    {
+      "citation_status": "llm_verified",
+      "confidence": 0.49,
+      "confidence_label": "Medium",
+      "gdpr_basis": "Art.15 Right of Access",
+      "gdpr_evidence": "[GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information: (1) the purposes of the processing; (2) the categories of personal data concerned; (3) the\u2026",
+      "label": "ethical",
+      "llm_article": "",
+      "llm_concern": false,
+      "llm_reason": "Privacy contact point, not a GDPR protection clause",
+      "reasoning": "Privacy contact point, not a GDPR protection clause",
+      "text": "For corrections or general enquiries, please Contact Privacy."
+    }
+  ],
+  "unclear_points": [
+    {
+      "citation_status": "weak",
+      "confidence": 0.62,
+      "confidence_label": "High",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "Read\u00a0our customer Privacy Policy for a clear explanation of how we collect, use,\u00a0disclose, transfer, and store your information."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.37,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "JavaScript is required to view this content."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.34,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "Reload the page to try again."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.27,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "The content for this page did not load correctly."
+    },
+    {
+      "citation_status": "llm_dismissed",
+      "confidence": 0.59,
+      "confidence_label": "High",
+      "gdpr_basis": "Art.7 Conditions for Consent violation",
+      "gdpr_evidence": "[GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the processing of personal data that is not necessary for the performance of that contract.",
+      "label": "non_ethical",
+      "llm_article": "",
+      "llm_concern": false,
+      "llm_dismissed": true,
+      "llm_reason": "Generic privacy statement, not about data protection",
+      "reasoning": "Classified via semantic analysis",
+      "text": "Apple is committed to your privacy."
+    },
+    {
+      "citation_status": "llm_dismissed",
+      "confidence": 0.58,
+      "confidence_label": "High",
+      "gdpr_basis": "Art.15 Right of Access violation",
+      "gdpr_evidence": "[GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information: (1) the purposes of the processing; (2) the categories of personal data concerned; (3) the\u2026",
+      "label": "non_ethical",
+      "llm_article": "",
+      "llm_concern": false,
+      "llm_dismissed": true,
+      "llm_reason": "Navigational instruction for data access",
+      "reasoning": "Classified via semantic analysis",
+      "text": "To access and manage your Apple data please visit Manage your Apple account."
+    }
+  ],
+  "verification": {
+    "enabled": true,
+    "endpoint": "nvidia_nim",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "error": null,
+    "lineage": [
+      {
+        "cache_path": "/home/newtazer/.llm/cache/96aa10d6edf1054bc89bb8560292a270cd31231c8c0943489fba3bf9caa3782f.json",
+        "cost_usd": 0.0,
+        "endpoint": "nvidia_nim",
+        "gateway_output": "[daily headroom: $0.3448 spent today, $7.6551 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Generic privacy statement, not about data protection\"},   {\"id\": 2, \"concern\": false, \"article\": \"\", \"reason\": \"Navigational instruction for data access\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Privacy contact point, not a GDPR protection clause\"} ]\n[325 chars total, full response cached at /home/newtazer/.llm/cache/96aa10d6edf1054bc89bb8560292a270cd31231c8c0943489fba3bf9caa3782f.json]\n\n",
+        "job": "research",
+        "ledger_id": null,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "ok": true,
+        "prompt_version": "corpus-nim-v2-nemotron",
+        "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
+        "response_chars": 325,
+        "started_at": "2026-11-29T08:01:54.251296+00:00",
+        "task": "termsguard_corpus_clause_verification",
+        "usage": {
+          "_finish_reason": "stop",
+          "_raw_reasoning_field": false,
+          "completion_tokens": 95,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 1352,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1447
+        }
+      }
+    ]
+  }
+}

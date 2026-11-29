@@ -1,0 +1,194 @@
+{
+  "fetched_at": "2026-11-29",
+  "source": "https://web.archive.org/web/0/https://www.orange.com/en/privacy-policy",
+  "url": "https://www.orange.com/en/privacy-policy",
+  "text_sha256": "9185c2ca4ed3444298b6536487d2b221ee68dd2d36306e8ebdb2282762b118e1",
+  "summary": {
+    "risk_level": "Medium",
+    "clauses_analyzed": 11,
+    "flagged_count": 4,
+    "cleared_count": 1,
+    "uncertain_count": 6,
+    "avg_flagged_confidence": 0.593,
+    "avg_cleared_confidence": 0.54,
+    "score": 0.593,
+    "summary": "Medium risk: 3 potential concern(s) flagged across 11 clauses for human review. Key items \u2014 Continued use implies acceptance of updated policy; Implied consent by accessing or browsing site; Minors under 18 banned; no parental consent (COPPA risk).",
+    "classification_method": "gdpr_semantic_cosine_similarity + llm_verify",
+    "processing_seconds": 0,
+    "changed_lines": 69,
+    "prior_snapshot": "2026-10-29.error"
+  },
+  "non_ethical_points": [
+    {
+      "citation_status": "llm_verified",
+      "confidence": 0.7,
+      "confidence_label": "High",
+      "gdpr_basis": "Art.13/14 Right to be Informed",
+      "gdpr_evidence": "[GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject\u2019s consent is given in the context of a written declaration which also concerns other matters, the request for consent shall be presented in a manner which is clearly\u2026",
+      "label": "ethical",
+      "llm_article": "Art.13/14 Right to be Informed",
+      "llm_concern": true,
+      "llm_reason": "Continued use implies acceptance of updated policy",
+      "overturned_by_llm": true,
+      "reasoning": "Continued use implies acceptance of updated policy",
+      "text": "You will be deemed to accept the updated Privacy Policy available on the Site, each time you access to or use the Site."
+    },
+    {
+      "citation_status": "llm_verified",
+      "confidence": 0.67,
+      "confidence_label": "High",
+      "gdpr_basis": "Art.7 Consent",
+      "gdpr_evidence": "[GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject\u2019s consent is given in the context of a written declaration which also concerns other matters, the request for consent shall be presented in a manner which is clearly\u2026",
+      "label": "ethical",
+      "llm_article": "Art.7 Consent",
+      "llm_concern": true,
+      "llm_reason": "Implied consent by accessing or browsing site",
+      "overturned_by_llm": true,
+      "reasoning": "Implied consent by accessing or browsing site",
+      "text": "By accessing, browsing and/or using the Site you agree to the terms of this Privacy Policy."
+    },
+    {
+      "citation_status": "llm_verified",
+      "confidence": 0.62,
+      "confidence_label": "High",
+      "gdpr_basis": "Art.8 Children's Consent",
+      "gdpr_evidence": "[GDPR Art. 8] Conditions applicable to child's consent in relation to information society services 1. Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child is at least 16 years old. 2. Where the child is below the age of 16 years, such processing shall be\u2026",
+      "label": "non_ethical",
+      "llm_article": "Art.8 Children's Consent",
+      "llm_concern": true,
+      "llm_reason": "Minors under 18 banned; no parental consent (COPPA risk)",
+      "reasoning": "Minors under 18 banned; no parental consent (COPPA risk)",
+      "text": "No information should be submitted to the Site by persons under the age of 18 years."
+    },
+    {
+      "citation_status": "llm_verified",
+      "confidence": 0.38,
+      "confidence_label": "Low",
+      "gdpr_basis": "Art.7 Consent",
+      "gdpr_evidence": "",
+      "label": "non_ethical",
+      "llm_article": "Art.7 Consent",
+      "llm_concern": true,
+      "llm_reason": "Bundled consent for marketing publications",
+      "reasoning": "Bundled consent for marketing publications",
+      "text": "By subscribing to all or part of publications of Orange, you consent to receive such publication(s) that may include information in relation to products and services which Orange considers may be of interest to you."
+    }
+  ],
+  "ethical_points": [
+    {
+      "citation_status": "llm_verified",
+      "confidence": 0.54,
+      "confidence_label": "Medium",
+      "gdpr_basis": "Art.5(1)(b) Purpose Limitation",
+      "gdpr_evidence": "[GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (\u2018lawfulness, fairness and transparency\u2019); (2) collected for specified, explicit and legitimate purposes and not further processed in a manner that is incompatible with those purposes; further processing for\u2026",
+      "label": "ethical",
+      "llm_article": "",
+      "llm_concern": false,
+      "llm_reason": "Pro-user promise not to share email address",
+      "reasoning": "Pro-user promise not to share email address",
+      "text": "Orange will not share your email address with third parties."
+    }
+  ],
+  "unclear_points": [
+    {
+      "citation_status": "weak",
+      "confidence": 0.5,
+      "confidence_label": "Medium",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "Orange may disclose your personal data acting in good faith if it believes that such action is necessary to: (i) conform with a legal requirement; or (ii) comply with a legal process; or (iii) defend the rights or property of Orange."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.5,
+      "confidence_label": "Medium",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "Orange reserves the right to vary the terms of this Privacy Policy from time to time, such variations becoming effective immediately upon posting of the varied Privacy Policy on the Site."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.5,
+      "confidence_label": "Medium",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "This Privacy Policy shall be governed and construed in accordance with the laws of France and you and Orange agree to submit to the jurisdiction of the courts of Paris, France, over any claim or matter arising under or in connection with this Privacy Policy."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.45,
+      "confidence_label": "Medium",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "You have a right to ask for a copy of your information (for which Orange will charge a small fee) and to correct any inaccuracies in it."
+    },
+    {
+      "citation_status": "weak",
+      "confidence": 0.41,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "When you provide to Orange any information, you undertake to notify Orange of any changes to the information which you provide from time to time."
+    },
+    {
+      "citation_status": "llm_dismissed",
+      "confidence": 0.43,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "non_ethical",
+      "llm_article": "",
+      "llm_concern": false,
+      "llm_dismissed": true,
+      "llm_reason": "Generic commercial statement about privacy policy",
+      "reasoning": "Classified via semantic analysis",
+      "text": "This Privacy Policy explains how Orange SA (\u201cOrange\u201d) uses, shares and protects your personal information and is applicable to this Site."
+    }
+  ],
+  "verification": {
+    "enabled": true,
+    "endpoint": "nvidia_nim",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "error": null,
+    "lineage": [
+      {
+        "cache_path": "/home/newtazer/.llm/cache/a01eafb74bd3cdfcc8c2d654a254158f04deb4cf8be1bc08b9dff693e1c1fb2f.json",
+        "cost_usd": 0.0,
+        "endpoint": "nvidia_nim",
+        "gateway_output": "[daily headroom: $0.3448 spent today, $7.6551 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.8 Children's Consent\",     \"reason\": \"Minors under 18 banned; no parental consent (COPPA risk)\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic commercial statement about privacy policy\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.7 Consent\",     \"reason\": \"Bundled consent for marke...\n[843 chars total, full response cached at /home/newtazer/.llm/cache/a01eafb74bd3cdfcc8c2d654a254158f04deb4cf8be1bc08b9dff693e1c1fb2f.json]\n\n",
+        "job": "research",
+        "ledger_id": null,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "ok": true,
+        "prompt_version": "corpus-nim-v2-nemotron",
+        "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
+        "response_chars": 843,
+        "started_at": "2026-11-29T08:03:37.656758+00:00",
+        "task": "termsguard_corpus_clause_verification",
+        "usage": {
+          "_finish_reason": "stop",
+          "_raw_reasoning_field": false,
+          "completion_tokens": 263,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 1485,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1748
+        }
+      }
+    ]
+  }
+}
