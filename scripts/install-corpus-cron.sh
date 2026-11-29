@@ -18,7 +18,7 @@ CLEAN="$(printf '%s\n' "$CURRENT" | awk '
   !skip {print}
 ')"
 BLOCK="# BEGIN corpus-update
-20 6 * * * $RUNNER corpus_update $ROOT/scripts/run-corpus-refresh.sh
+20 8 * * * $RUNNER corpus_update $ROOT/scripts/run-corpus-refresh.sh
 # END corpus-update"
 
 if [[ "$ACTION" == "show" ]]; then
@@ -28,7 +28,7 @@ fi
 
 if [[ "$ACTION" == "enable" ]]; then
   printf '%s\n%s\n' "$CLEAN" "$BLOCK" | crontab -
-  "$LEDGER" register corpus_update "daily 06:20, seven-day freshness gate" 36 || true
+  "$LEDGER" register corpus_update "daily 08:20, seven-day freshness gate" 36 || true
   echo "enabled corpus_update"
 else
   printf '%s\n' "$CLEAN" | crontab -
