@@ -5,7 +5,8 @@ Build the TermsGuard retrieval index from the text of the GDPR.
 Why this replaces the old index
 -------------------------------
 The old index held 4,527 chunks of data-governance course notes and
-textbook extracts. Not one chunk was the text of the law. The tool's job is
+textbook extracts. Not one chunk was the text of the law. This rebuild
+replaces it with 550 chunks drawn from 99 GDPR articles and 173 recitals. The tool's job is
 to say which GDPR article a clause relates to, and it was retrieving lecture
 slides about the GDPR. Those slides are dense with references to articles
 that have nothing to do with the clause being checked, so retrieval pulled in

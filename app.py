@@ -131,7 +131,7 @@ CONF_VERIFY_MIN = 0.35
 # LLM verification — Qwen post-filters cosine candidates to kill false positives.
 # Disable if latency budget is tight (set LLM_VERIFY = False).
 LLM_VERIFY = True
-LLM_VERIFY_MAX_CANDIDATES = 10  # one batched Haiku call; capped at 10 for speed
+LLM_VERIFY_MAX_CANDIDATES = 10  # one batched NIM call; capped at 10 for speed
                                 # (~30s vs ~60s) while still showing plenty of verified flags
 
 
@@ -307,7 +307,8 @@ def _clean_chunk_boundary(text: str) -> str:
     """
     The knowledge base is now chunked at real boundaries, so a chunk
     starts at a sentence or a sub-point marker. The legacy repair was for
-    a fixed-character splitter that put 3,277 of 4,527 chunks mid-word,
+    a fixed-character splitter that put 3,277 of 4,527 chunks mid-word in the
+old course-note index,
     and it is no longer needed.
 
     What the legacy repair did was destructive for the new index: it
@@ -851,7 +852,7 @@ def process_text():
                     point['reasoning'] = v['reason'] or point['reasoning']
                     point['citation_status'] = 'llm_verified'
                     # Deterministic children's-data override: if the clause is about
-                    # minors, force Art.8 (Haiku tends to mislabel these as Art.6).
+                    # minors, force Art.8 (the verifier tends to mislabel these as Art.6).
                     # Children's-data gaps also signal likely COPPA exposure for US users.
                     if _is_children_clause(point['text']):
                         point['gdpr_basis'] = "Art.8 Children's Consent (+ likely COPPA exposure)"
