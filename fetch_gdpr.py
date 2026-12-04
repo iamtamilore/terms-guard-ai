@@ -4,8 +4,9 @@ Fetch the authoritative text of the GDPR and save it as clean, structured JSON.
 
 Why this exists
 ---------------
-The TermsGuard retrieval index was built from 4,527 chunks of data-governance
-course notes and textbooks. Not one chunk was the text of the law. A tool whose
+The TermsGuard retrieval index is now built from 550 chunks drawn from 99 GDPR
+articles and 173 recitals. Not one chunk was the text of the law until this
+rebuild. A tool whose
 job is to say which GDPR article a clause relates to was retrieving lecture
 slides about the GDPR, which is a different thing entirely, and the slides
 happen to be full of references to articles that have nothing to do with the
@@ -176,7 +177,8 @@ def parse_article(n: int, page_html: str) -> dict:
     pursued by the controller" with the connective broken across three
     lines. Every one of those fragments then looks like a chunk that
     starts mid-sentence, which is what the old fixed-character splitter
-    did to 3,277 of its 4,527 chunks.
+    did to the course-note index: thousands of chunks began part-way
+    through a word.
 
     So the list structure is walked here, the numbering is put back, and
     each top-level point is emitted as one paragraph with its

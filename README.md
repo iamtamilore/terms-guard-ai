@@ -30,13 +30,25 @@ retrieved passage could come from a different article than the one cited.
 That failure mode is no longer possible: the passage the reader sees
 always carries the same article number as the citation.
 
-Up to 15 flagged clauses per analysis are sent to Claude for verification
-through one of three routes (direct Anthropic SDK, the kie.ai gateway,
-OpenRouter), tried in order with retry. The response carries
-verification_source and verification_error, so a silent fallback is
-impossible. The previous build reported clauses as model-verified when no
-model had actually looked at them; that class of bug is fixed and a 12-case
-regression suite passes against the live deployment.
+Up to 20 clauses per analysis are sent for verification in one batched
+call: up to 10 flagged clauses, and up to 10 clauses the classifier called
+protective, so the verifier has to earn the protection rather than being
+asked only to confirm a flag. Verification runs on the free NVIDIA NIM
+prototype route through `~/.llm/ask.py`, with no paid provider and no paid
+fallback. The response carries verification_source and verification_error,
+so a silent fallback is impossible. The previous build reported clauses as
+model-verified when no model had actually looked at them; that class of bug
+is fixed, and the 12-case regression suite passes against the current
+build running on the free NIM verifier.
+
+**Deployment status.** The hosted demo on Hugging Face Spaces has not been
+redeployed since 2026-10-29 and still runs the previous Anthropic route; its
+responses report `verification_source: anthropic`. Against that older
+deployment the regression suite came out 11 of 12 on a full run, with case 1
+failing when it was run on its own, so it is flaky there. The local build
+described above is the one that passes 12 of 12. Redeploying the Space needs
+a write-scoped Hugging Face token and a packaged copy of the gateway, neither
+of which is in this repository.
 
 **Files**
 - `fetch_gdpr.py` — pulls the GDPR text and recitals

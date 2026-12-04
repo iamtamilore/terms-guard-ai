@@ -2,8 +2,8 @@
 """Free NVIDIA NIM calls for the scheduled TermsGuard corpus pipeline.
 
 All model traffic goes through ~/.llm/ask.py. The corpus route is pinned to
-``minimaxai/minimax-m3.1-flash`` on the local NVIDIA NIM endpoint, so the
-scheduled run has no paid fallback.
+``nvidia/nemotron-3.5-super-vl-120b-a12b`` on the local NVIDIA NIM endpoint,
+so the scheduled run has no paid fallback.
 """
 from __future__ import annotations
 
