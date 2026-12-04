@@ -794,7 +794,7 @@ def process_text():
     unclear_points.sort(key=lambda x: x['confidence'], reverse=True)
     t_cosine = round(time.time() - t_cosine_start, 2)
 
-    # --- LLM verification (Claude Haiku post-filter) ---
+    # --- LLM verification (free NVIDIA NIM post-filter) ---
     # Candidates come from BOTH lists. The cosine stage can put a protective-looking
     # phrase on the wrong side of the line, and if only the risky side is ever
     # checked, that mistake can never be caught. The verifier is the semantic step,
