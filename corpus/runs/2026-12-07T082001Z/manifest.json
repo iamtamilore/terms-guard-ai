@@ -1,6 +1,6 @@
 {
   "run_id": "2026-12-07T082001Z",
-  "status": "running",
+  "status": "published",
   "started_at": "2026-12-07T08:20:01.625927+00:00",
   "date": "2026-12-07",
   "source_repo": "/home/newtazer/terms-guard-space",
@@ -2703,5 +2703,15 @@
   "validation": {
     "ok": true,
     "errors": []
-  }
+  },
+  "source_commit": "7cb37e957d54cf6886f577d27aab7461e9bcee7f",
+  "site_commit": "b2ab4cbfe68174c9d63367e1161d597853876bbc",
+  "deployment_run_id": 47779791315,
+  "live_verification": {
+    "url": "https://iamtamilore.github.io/corpus/",
+    "status": 200,
+    "date_verified": "2026-12-07",
+    "body_sha256": "c9dceae6069afa28c2dccc96a6f38a980e529dbad84dc797b83383145ece83a2"
+  },
+  "completed_at": "2026-12-07T08:24:18.021142+00:00"
 }
