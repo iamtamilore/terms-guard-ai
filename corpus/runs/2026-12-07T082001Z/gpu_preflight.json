@@ -1,0 +1,8 @@
+{
+  "gpu_free_mib": 5413,
+  "gpu_used_mib": 392,
+  "gpu_total_mib": 6144,
+  "compute_apps": [
+    "2501, /usr/bin/python3, 212"
+  ]
+}

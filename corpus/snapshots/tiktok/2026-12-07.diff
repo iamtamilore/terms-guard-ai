@@ -1,0 +1,11 @@
+--- snapshot-2026-11-29
++++ snapshot-2026-12-07
+@@ -434,2 +434,8 @@
+ 
+ For users in the United Kingdom: TikTok Information Technologies UK Limited, Kaleidoscope, 4 Lindsey Street, London, EC1A 9HP, United Kingdom.
++
++{"slardarClient":"slardarClient","bid":"tiktok_article_legal","env":"production","disableInit":true,"plugins":{"fmp":{"renderType":"SSR"},"tti":true,"performance":{"fp":true,"fcp":true,"fid":true,"mpfid":true,"lcp":true,"cls":true,"longtask":true},"jsError":{"onerror":true,"onunhandledrejection":true}},"sdkUrl":"https://sf16-website-login.neutral.ttwstatic.com/obj/tiktok_web_login_static/slardar/fe/sdk-web/browser.sg.js","domain":"https://mon-i18n.tiktokv.com","pluginPathPrefix":"https://sf16-website-login.neutral.ttwstatic.com/obj/tiktok_web_login_static/slardar/fe/sdk-web/plugins","pid":"legal"}
++
++{"region":"EU-TTP2","locale":"en","isCookieBannerDisabled":false}
++
++{"state":{},"config":{"url":"https://www.tiktok.com/api/legal-pages"}}

@@ -1,0 +1,86 @@
+{
+  "fetched_at": "2026-12-07",
+  "source": "https://www.orange.com/en/privacy-policy",
+  "url": "https://www.orange.com/en/privacy-policy",
+  "text_sha256": "dc4bc398a3a44c9ee69a8425bfdcb1bfe1df1247e9c7817703af80d483823a1e",
+  "summary": {
+    "risk_level": "Unknown",
+    "clauses_analyzed": 2,
+    "flagged_count": 0,
+    "cleared_count": 0,
+    "uncertain_count": 2,
+    "avg_flagged_confidence": 0.0,
+    "avg_cleared_confidence": 0.0,
+    "score": 0.0,
+    "summary": "Unknown risk: no high-confidence concerns flagged across 2 clauses. Review the source terms to confirm.",
+    "classification_method": "gdpr_semantic_cosine_similarity + llm_verify",
+    "processing_seconds": 0,
+    "changed_lines": -61,
+    "prior_snapshot": "2026-11-29"
+  },
+  "non_ethical_points": [],
+  "ethical_points": [],
+  "unclear_points": [
+    {
+      "citation_status": "weak",
+      "confidence": 0.31,
+      "confidence_label": "Low",
+      "gdpr_basis": "",
+      "gdpr_evidence": "",
+      "label": "unclear",
+      "reasoning": "Low confidence or unclear classification",
+      "text": "You will be redirected once the validation process is complete."
+    },
+    {
+      "citation_status": "llm_dismissed",
+      "confidence": 0.46,
+      "confidence_label": "Medium",
+      "gdpr_basis": "Art.15 Right of Access violation",
+      "gdpr_evidence": "[GDPR Art. 15] Right of access by the data subject For any further copies requested by the data subject, the controller may charge a reasonable fee based on administrative costs. 3. Where the data subject makes the request by electronic means, and unless otherwise requested by the data subject, the information shall be provided in a commonly used electronic form. 6. The right to obtain a copy\u2026",
+      "label": "non_ethical",
+      "llm_article": "",
+      "llm_concern": false,
+      "llm_dismissed": true,
+      "llm_reason": "Browser cookie instruction; not a GDPR clause.",
+      "reasoning": "Classified via semantic analysis",
+      "text": "Please enable cookies on your browser and try again."
+    }
+  ],
+  "verification": {
+    "enabled": true,
+    "endpoint": "nvidia_nim",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "error": null,
+    "lineage": [
+      {
+        "cache_path": "/home/newtazer/.llm/cache/8a6ec3acde7ca29729ddda69a86a98fcbcd4cc36d032ed0b3f8d205544cb8155.json",
+        "cost_usd": 0.0,
+        "endpoint": "nvidia_nim",
+        "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[ledger id=102270]\n[   {     \"id\": 1,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Browser cookie instruction; not a GDPR clause.\"   } ]\n[128 chars total, full response cached at /home/newtazer/.llm/cache/8a6ec3acde7ca29729ddda69a86a98fcbcd4cc36d032ed0b3f8d205544cb8155.json]\n\n",
+        "job": "research",
+        "ledger_id": 102270,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "ok": true,
+        "prompt_version": "corpus-nim-v2-nemotron",
+        "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
+        "response_chars": 128,
+        "started_at": "2026-12-07T08:21:42.342604+00:00",
+        "task": "termsguard_corpus_clause_verification",
+        "usage": {
+          "_finish_reason": "stop",
+          "_nim_key_slot": "slot-3:IhOR...jCtf",
+          "_raw_reasoning_field": false,
+          "completion_tokens": 41,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 1312,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1353
+        }
+      }
+    ]
+  }
+}
