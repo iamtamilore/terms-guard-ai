@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-07",
-  "started_at": "2026-12-07T08:21:44.752801+00:00",
-  "elapsed_seconds": 103.0,
-  "ok_count": 22,
-  "failed_count": 2,
+  "date": "2026-12-30",
+  "started_at": "2026-12-30T01:40:50.867418+00:00",
+  "elapsed_seconds": 235.8,
+  "ok_count": 17,
+  "failed_count": 7,
   "total_count": 24,
   "verification": {
     "endpoint": "nvidia_nim",
@@ -16,8 +16,8 @@
       "ok": true,
       "url": "https://policies.google.com/privacy",
       "source": "https://policies.google.com/privacy",
-      "text_chars": 93546,
-      "text_sha256": "88d22b34fce0e73db6d3a5552a36a2c5728f95c2855352ca0ac78ec99fd0092a",
+      "text_chars": 94030,
+      "text_sha256": "5f065688237d074a0876ae7cd229d867344843f6c0de156cb316f18053c2c417",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -28,15 +28,15 @@
             "cache_path": "/home/newtazer/.llm/cache/fc35b9e64b0564ff20912907c2929808999a855ad183c34b3dfa18c21acd6939.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[ledger id=102250]\n[   {     \"id\": 1,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Restricts sharing PII without user request\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic legal statement; not about data processing\"   },   {     \"id\": 3,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Navigational scope clause; no effect on rights\"   },   {     \"id\": 4,    ...\n[2691 chars total, full response cached at /home/newtazer/.llm/cache/fc35b9e64b0564ff20912907c2929808999a855ad183c34b3dfa18c21acd6939.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Restricts sharing PII without user request\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic legal statement; not about data processing\"   },   {     \"id\": 3,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Navigational scope clause; no effect on rights\"   },   {     \"id\": 4,    ...\n[2691 chars total, full response cached at /home/newtazer/.llm/cache/fc35b9e64b0564ff20912907c2929808999a855ad183c34b3dfa18c21acd6939.json]\n\n",
             "job": "research",
-            "ledger_id": 102250,
+            "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
             "ok": true,
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2691,
-            "started_at": "2026-12-07T08:20:11.174768+00:00",
+            "started_at": "2026-12-30T01:37:09.713009+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -55,10 +55,10 @@
           }
         ]
       },
-      "score": 0.521,
+      "score": 0.522,
       "risk": "Medium",
-      "flagged": 172,
-      "changed_lines": 2
+      "flagged": 174,
+      "changed_lines": 0
     },
     {
       "slug": "meta",
@@ -82,7 +82,7 @@
             "cache_path": "/home/newtazer/.llm/cache/96aa10d6edf1054bc89bb8560292a270cd31231c8c0943489fba3bf9caa3782f.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Generic privacy statement, not about data protection\"},   {\"id\": 2, \"concern\": false, \"article\": \"\", \"reason\": \"Navigational instruction for data access\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Privacy contact point, not a GDPR protection clause\"} ]\n[325 chars total, full response cached at /home/newtazer/.llm/cache/96aa10d6edf1054bc89bb8560292a270cd31231c8c0943489fba3bf9caa3782f.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Generic privacy statement, not about data protection\"},   {\"id\": 2, \"concern\": false, \"article\": \"\", \"reason\": \"Navigational instruction for data access\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Privacy contact point, not a GDPR protection clause\"} ]\n[325 chars total, full response cached at /home/newtazer/.llm/cache/96aa10d6edf1054bc89bb8560292a270cd31231c8c0943489fba3bf9caa3782f.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -90,7 +90,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 325,
-            "started_at": "2026-12-07T08:20:18.708348+00:00",
+            "started_at": "2026-12-30T01:37:11.373247+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -119,7 +119,7 @@
       "url": "https://privacy.microsoft.com/privacystatement",
       "source": "https://privacy.microsoft.com/privacystatement",
       "text_chars": 211156,
-      "text_sha256": "12d683246583ebbfa150581b7dbec1dd3a0812c98b9c7d32dbf4e16e811c0251",
+      "text_sha256": "37422784263990ccb51a1ec1c34e5ca186e625a1bf23144fa5de5b60b8ed5d9e",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -130,7 +130,7 @@
             "cache_path": "/home/newtazer/.llm/cache/1dcf7eb6d541cfac6817adc03c67c4023959fd4328abb5bd415f1cad3352cd4a.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Describes data collection categories\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.44 International Transfers\", \"reason\": \"Transfers to countries without adequacy decision\"},   {\"id\": 3, \"concern\": true, \"article\": \"Art.5(1)(b) Purpose Limitation\", \"reason\": \"Cookies used for ads and analytics beyond service\"},   {\"id\": 4, \"concern\": true...\n[2232 chars total, full response cached at /home/newtazer/.llm/cache/1dcf7eb6d541cfac6817adc03c67c4023959fd4328abb5bd415f1cad3352cd4a.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Describes data collection categories\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.44 International Transfers\", \"reason\": \"Transfers to countries without adequacy decision\"},   {\"id\": 3, \"concern\": true, \"article\": \"Art.5(1)(b) Purpose Limitation\", \"reason\": \"Cookies used for ads and analytics beyond service\"},   {\"id\": 4, \"concern\": true...\n[2232 chars total, full response cached at /home/newtazer/.llm/cache/1dcf7eb6d541cfac6817adc03c67c4023959fd4328abb5bd415f1cad3352cd4a.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -138,7 +138,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2232,
-            "started_at": "2026-12-07T08:20:23.713020+00:00",
+            "started_at": "2026-12-30T01:37:16.179849+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -166,8 +166,8 @@
       "ok": true,
       "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010",
       "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010",
-      "text_chars": 26230,
-      "text_sha256": "7487fc6186c2904cacb0b0eb53ad400e7a7bc1fa5937cd7bb2913108a01d547d",
+      "text_chars": 26010,
+      "text_sha256": "ca51857e702b24b0f78f18294fbf9107a115a9b1b662182316bc8028e713836f",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -178,15 +178,15 @@
             "cache_path": "/home/newtazer/.llm/cache/aa51e07cac49755860cad10904d0050bcd2e8ec4a3c195a15c1e7c9f38a42f9f.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[ledger id=102253]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Allows editing personal browsing data\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.7 Consent\", \"reason\": \"Cookie identifiers without explicit consent\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Lawful basis for legal compliance\"},   {\"id\": 4, \"concern\": false, \"article\": \"\", \"reason\": \"Standard processor engagement disclos...\n[2000 chars total, full response cached at /home/newtazer/.llm/cache/aa51e07cac49755860cad10904d0050bcd2e8ec4a3c195a15c1e7c9f38a42f9f.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Allows editing personal browsing data\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.7 Consent\", \"reason\": \"Cookie identifiers without explicit consent\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Lawful basis for legal compliance\"},   {\"id\": 4, \"concern\": false, \"article\": \"\", \"reason\": \"Standard processor engagement disclos...\n[2000 chars total, full response cached at /home/newtazer/.llm/cache/aa51e07cac49755860cad10904d0050bcd2e8ec4a3c195a15c1e7c9f38a42f9f.json]\n\n",
             "job": "research",
-            "ledger_id": 102253,
+            "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
             "ok": true,
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2000,
-            "started_at": "2026-12-07T08:20:25.294611+00:00",
+            "started_at": "2026-12-30T01:37:17.790778+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -208,15 +208,15 @@
       "score": 0.479,
       "risk": "Medium",
       "flagged": 8,
-      "changed_lines": -38
+      "changed_lines": 2
     },
     {
       "slug": "tiktok",
       "ok": true,
       "url": "https://www.tiktok.com/legal/privacy-policy?lang=en",
       "source": "https://www.tiktok.com/legal/privacy-policy?lang=en",
-      "text_chars": 47541,
-      "text_sha256": "ca8c14c53fb74a57e137d8f51f74c4b798e9f62753f124790808b094dd28c46c",
+      "text_chars": 51485,
+      "text_sha256": "96163630b7c9f67b0f9a869f35fb028cef013266c0ba489819e51be3325eb617",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -224,39 +224,40 @@
         "error": null,
         "lineage": [
           {
-            "cache_path": "/home/newtazer/.llm/cache/d8d83c0c8eb78699241e8e6f74a64632b660fb5fba7eaf14dd5eca3c6f627aa1.json",
+            "cache_path": "/home/newtazer/.llm/cache/04f609b9e763655e9abb92f0c37b13aacd1e9a0fe816f2e352caf3ae3239fc69.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": true, \"article\": \"Art.5(1)(b) Purpose Limitation\", \"reason\": \"Tracks web interactions beyond service purpose\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.7 Consent\", \"reason\": \"Tracking via cookies without affirmative consent\"},   {\"id\": 3, \"concern\": true, \"article\": \"Art.5(1)(b) Purpose Limitation\", \"reason\": \"Shares data with partners and third parties\"},   {\"id\": 4,...\n[2382 chars total, full response cached at /home/newtazer/.llm/cache/d8d83c0c8eb78699241e8e6f74a64632b660fb5fba7eaf14dd5eca3c6f627aa1.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": true, \"article\": \"Art.5(1)(b) Purpose Limitation\", \"reason\": \"Tracks interactions beyond service purpose\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.5(1)(b) Purpose Limitation\", \"reason\": \"Shares data with broad third-party entities\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Intra-group data sharing is standard practice\"},   {\"id\": 4, \"concern\": true, \"...\n[2185 chars total, full response cached at /home/newtazer/.llm/cache/04f609b9e763655e9abb92f0c37b13aacd1e9a0fe816f2e352caf3ae3239fc69.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
             "ok": true,
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
-            "response_chars": 2382,
-            "started_at": "2026-12-07T08:20:34.545378+00:00",
+            "response_chars": 2185,
+            "started_at": "2026-12-30T01:37:20.661448+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
+              "_nim_key_slot": "slot-1:L8vj...Yb26",
               "_raw_reasoning_field": false,
-              "completion_tokens": 729,
+              "completion_tokens": 659,
               "completion_tokens_details": {
                 "reasoning_tokens": 0
               },
-              "prompt_tokens": 1996,
+              "prompt_tokens": 2021,
               "prompt_tokens_details": {
                 "cached_tokens": 0
               },
-              "total_tokens": 2725
+              "total_tokens": 2680
             }
           }
         ]
       },
-      "score": 0.539,
+      "score": 0.528,
       "risk": "Medium",
-      "flagged": 80,
-      "changed_lines": 6
+      "flagged": 89,
+      "changed_lines": 0
     },
     {
       "slug": "deutsche-bank",
@@ -275,7 +276,7 @@
             "cache_path": "/home/newtazer/.llm/cache/5c129856f4e7e181a1fd3b215b71c09bc31258383cf13bbd393482754c7ccff4.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Navigational description of cookie functionality\"},   {\"id\": 2, \"concern\": false, \"article\": \"\", \"reason\": \"Navigational description of cookie activation\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Section heading about data practices\"},   {\"id\": 4, \"concern\": false, \"article\": \"\", \"reason\": \"Describes persistent cookie behav...\n[2360 chars total, full response cached at /home/newtazer/.llm/cache/5c129856f4e7e181a1fd3b215b71c09bc31258383cf13bbd393482754c7ccff4.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Navigational description of cookie functionality\"},   {\"id\": 2, \"concern\": false, \"article\": \"\", \"reason\": \"Navigational description of cookie activation\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Section heading about data practices\"},   {\"id\": 4, \"concern\": false, \"article\": \"\", \"reason\": \"Describes persistent cookie behav...\n[2360 chars total, full response cached at /home/newtazer/.llm/cache/5c129856f4e7e181a1fd3b215b71c09bc31258383cf13bbd393482754c7ccff4.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -283,7 +284,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2360,
-            "started_at": "2026-12-07T08:20:35.300506+00:00",
+            "started_at": "2026-12-30T01:37:21.959124+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -308,59 +309,16 @@
     },
     {
       "slug": "ing",
-      "ok": true,
-      "url": "https://www.ing.com/Privacy-Statement.htm",
-      "source": "https://web.archive.org/web/0/https://www.ing.com/Privacy-Statement.htm",
-      "text_chars": 4745,
-      "text_sha256": "bf2108f25516289d0d91d56cc4647c689f7d533f958d49c412e1a81db621bef3",
-      "verification": {
-        "enabled": true,
-        "endpoint": "nvidia_nim",
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "error": null,
-        "lineage": [
-          {
-            "cache_path": "/home/newtazer/.llm/cache/392135fb75799c3012026988439c66ce397308c7cb69ac67e656db2ddf10564f.json",
-            "cost_usd": 0.0,
-            "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[{\"id\":1,\"concern\":false,\"article\":\"\",\"reason\":\"Technical cookie browser behavior\"},{\"id\":2,\"concern\":true,\"article\":\"Art.5(1)(b) Purpose Limitation\",reason\":\"Vague purposes and IP logging beyond service need\"},{\"id\":3,\"concern\":false,\"article\":\"\",\"reason\":\"Describes cookie technology only\"},{\"id\":4,\"concern\":true,\"article\":\"Art.44 International Transfers\",reason\":\"Social plugins may transfer data...\n[1006 chars total, full response cached at /home/newtazer/.llm/cache/392135fb75799c3012026988439c66ce397308c7cb69ac67e656db2ddf10564f.json]\n\n",
-            "job": "research",
-            "ledger_id": null,
-            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-            "ok": true,
-            "prompt_version": "corpus-nim-v2-nemotron",
-            "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
-            "response_chars": 1006,
-            "started_at": "2026-12-07T08:20:49.553519+00:00",
-            "task": "termsguard_corpus_clause_verification",
-            "usage": {
-              "_finish_reason": "stop",
-              "_raw_reasoning_field": false,
-              "completion_tokens": 257,
-              "completion_tokens_details": {
-                "reasoning_tokens": 0
-              },
-              "prompt_tokens": 1636,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 1893
-            }
-          }
-        ]
-      },
-      "score": 0.623,
-      "risk": "Medium",
-      "flagged": 3,
-      "changed_lines": 0
+      "ok": false,
+      "reason": "fetch: live fetch failed: 404 Client Error: Not Found for url: https://ing.com/Privacy-Statement.htm; wayback fetch failed: exceptions must derive from BaseException"
     },
     {
       "slug": "unicredit",
       "ok": true,
       "url": "https://www.unicredit.eu/privacy",
       "source": "https://www.unicredit.eu/privacy",
-      "text_chars": 7442,
-      "text_sha256": "99c6503c25b3026d813a72a53f4b78343b7688eb579757510b5b62e1c3f123e9",
+      "text_chars": 7631,
+      "text_sha256": "f667e7f9e93ae69d7f23ae4a921b95762bb85cb3cd0e034e7978db6e9ac8de10",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -371,7 +329,7 @@
             "cache_path": "/home/newtazer/.llm/cache/980cb0ea7db23ac1589bd48a5decf909d1b830bb18292091593a2663bcebd886.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Third-party cookies used for profiling without consent\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Prior consent required for profiling cookies\"   },   {     \"id\": 3,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic commercial statement, not abou...\n[661 chars total, full response cached at /home/newtazer/.llm/cache/980cb0ea7db23ac1589bd48a5decf909d1b830bb18292091593a2663bcebd886.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Third-party cookies used for profiling without consent\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Prior consent required for profiling cookies\"   },   {     \"id\": 3,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic commercial statement, not abou...\n[661 chars total, full response cached at /home/newtazer/.llm/cache/980cb0ea7db23ac1589bd48a5decf909d1b830bb18292091593a2663bcebd886.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -379,7 +337,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 661,
-            "started_at": "2026-12-07T08:20:50.453441+00:00",
+            "started_at": "2026-12-30T01:38:11.784766+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -400,15 +358,15 @@
       "score": 0.63,
       "risk": "Medium",
       "flagged": 1,
-      "changed_lines": -8
+      "changed_lines": 0
     },
     {
       "slug": "rabobank",
       "ok": true,
       "url": "https://www.rabobank.com/privacy",
       "source": "https://www.rabobank.com/privacy",
-      "text_chars": 17526,
-      "text_sha256": "e11b43bcd9505bc0ab691dc9b4fdd6fce21e9b64a3470c1d600f6307aa61dcf7",
+      "text_chars": 17541,
+      "text_sha256": "e304aa5bbae16501d957a9af523278f47d212fba7567c980171ec88406e17cac",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -419,7 +377,7 @@
             "cache_path": "/home/newtazer/.llm/cache/d06fa645cdca31e69070b5ecaf01359cbc8947ea5e44fa47fd592f8185195cbd.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Technical limitation on data transfer requests\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.44 International Transfers\", \"reason\": \"Shares data outside group without stated safeguards\"},   {\"id\": 3, \"concern\": true, \"article\": \"Art.6 Lawful Basis\", \"reason\": \"Uses vague legitimate interest without specifics\"},   {\"id\": 4, \"concern\": fals...\n[2018 chars total, full response cached at /home/newtazer/.llm/cache/d06fa645cdca31e69070b5ecaf01359cbc8947ea5e44fa47fd592f8185195cbd.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Technical limitation on data transfer requests\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.44 International Transfers\", \"reason\": \"Shares data outside group without stated safeguards\"},   {\"id\": 3, \"concern\": true, \"article\": \"Art.6 Lawful Basis\", \"reason\": \"Uses vague legitimate interest without specifics\"},   {\"id\": 4, \"concern\": fals...\n[2018 chars total, full response cached at /home/newtazer/.llm/cache/d06fa645cdca31e69070b5ecaf01359cbc8947ea5e44fa47fd592f8185195cbd.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -427,7 +385,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2018,
-            "started_at": "2026-12-07T08:20:51.733904+00:00",
+            "started_at": "2026-12-30T01:38:13.399822+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -452,51 +410,8 @@
     },
     {
       "slug": "allianz",
-      "ok": true,
-      "url": "https://www.allianz.com/en/privacy-statement.html",
-      "source": "https://web.archive.org/web/0/https://www.allianz.com/en/privacy-statement.html",
-      "text_chars": 29592,
-      "text_sha256": "4a7289ffecdaec506260a6a0c21e03d7da71a8bdc502c7135ffae3b951bc00a1",
-      "verification": {
-        "enabled": true,
-        "endpoint": "nvidia_nim",
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "error": null,
-        "lineage": [
-          {
-            "cache_path": "/home/newtazer/.llm/cache/d53be05670deeb00c08ae8ef37d9ecf1e236fbf02709c38567f80f2149c58802.json",
-            "cost_usd": 0.0,
-            "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": false, \"article\": \"\", \"reason\": \"Retains data only as necessary and for original purpose\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.7 Consent\", \"reason\": \"Relies on user-controlled opt-out rather than consent\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Shares with processors under instruction for stated purposes\"},   {\"id\": 4, \"concern\": true, \"article\"...\n[2308 chars total, full response cached at /home/newtazer/.llm/cache/d53be05670deeb00c08ae8ef37d9ecf1e236fbf02709c38567f80f2149c58802.json]\n\n",
-            "job": "research",
-            "ledger_id": null,
-            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-            "ok": true,
-            "prompt_version": "corpus-nim-v2-nemotron",
-            "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
-            "response_chars": 2308,
-            "started_at": "2026-12-07T08:21:04.750963+00:00",
-            "task": "termsguard_corpus_clause_verification",
-            "usage": {
-              "_finish_reason": "stop",
-              "_raw_reasoning_field": false,
-              "completion_tokens": 653,
-              "completion_tokens_details": {
-                "reasoning_tokens": 0
-              },
-              "prompt_tokens": 1949,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 2602
-            }
-          }
-        ]
-      },
-      "score": 0.494,
-      "risk": "Medium",
-      "flagged": 15,
-      "changed_lines": 0
+      "ok": false,
+      "reason": "fetch: live fetch failed: 403 Client Error: Forbidden for url: https://www.allianz.com/en/privacy-statement.html; wayback fetch failed: exceptions must derive from BaseException"
     },
     {
       "slug": "axa",
@@ -515,7 +430,7 @@
             "cache_path": "/home/newtazer/.llm/cache/5cf6b9c04067619dec8eb0ba76e8886c85a94bd28d38d82fbe3cd7656af96577.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Standard joint controller identification clause\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic AI ethics commitment, no data handling\"   },   {     \"id\": 3,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Navigational text listing regulator address\"   },   {     \"id\": 4,     \"...\n[989 chars total, full response cached at /home/newtazer/.llm/cache/5cf6b9c04067619dec8eb0ba76e8886c85a94bd28d38d82fbe3cd7656af96577.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Standard joint controller identification clause\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic AI ethics commitment, no data handling\"   },   {     \"id\": 3,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Navigational text listing regulator address\"   },   {     \"id\": 4,     \"...\n[989 chars total, full response cached at /home/newtazer/.llm/cache/5cf6b9c04067619dec8eb0ba76e8886c85a94bd28d38d82fbe3cd7656af96577.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -523,7 +438,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 989,
-            "started_at": "2026-12-07T08:21:05.663648+00:00",
+            "started_at": "2026-12-30T01:39:01.139595+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -551,8 +466,8 @@
       "ok": true,
       "url": "https://www.ikea.com/global/en/legal/privacy-cookie-statement/",
       "source": "https://www.ikea.com/global/en/legal/privacy-cookie-statement/",
-      "text_chars": 47707,
-      "text_sha256": "041ede2aedbdf8ed4af25d2535e251d8f2c39f32e5382b8d3f0a7e71c7bb2eaa",
+      "text_chars": 48628,
+      "text_sha256": "90eb58cfe36d670f003325d99d7dd7ca5658050bf6724dc06c6a693cbd436522",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -563,7 +478,7 @@
             "cache_path": "/home/newtazer/.llm/cache/01aa006a0dcdfeb8ee1b162650b34f32e7709abd9d419113fcd0195bc7961942.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": true, \"article\": \"Art.6 Lawful Basis\", \"reason\": \"Sharing data without stated legal basis\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.7 Consent\", \"reason\": \"Cookie tracking without affirmative consent\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Retention tied to active profile is standard\"},   {\"id\": 4, \"concern\": false, \"article\": \"\", \"reason\": \"Section...\n[2086 chars total, full response cached at /home/newtazer/.llm/cache/01aa006a0dcdfeb8ee1b162650b34f32e7709abd9d419113fcd0195bc7961942.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": true, \"article\": \"Art.6 Lawful Basis\", \"reason\": \"Sharing data without stated legal basis\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.7 Consent\", \"reason\": \"Cookie tracking without affirmative consent\"},   {\"id\": 3, \"concern\": false, \"article\": \"\", \"reason\": \"Retention tied to active profile is standard\"},   {\"id\": 4, \"concern\": false, \"article\": \"\", \"reason\": \"Section...\n[2086 chars total, full response cached at /home/newtazer/.llm/cache/01aa006a0dcdfeb8ee1b162650b34f32e7709abd9d419113fcd0195bc7961942.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -571,7 +486,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2086,
-            "started_at": "2026-12-07T08:21:07.014484+00:00",
+            "started_at": "2026-12-30T01:39:02.709523+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -589,23 +504,23 @@
           }
         ]
       },
-      "score": 0.531,
+      "score": 0.528,
       "risk": "Medium",
-      "flagged": 67,
+      "flagged": 69,
       "changed_lines": 0
     },
     {
       "slug": "hm",
       "ok": false,
-      "reason": "fetch: live fetch failed: 404 Client Error: Not Found for url: https://hmgroup.com/data-privacy-notice; wayback fetch failed: 404 Client Error: NOT FOUND for url: https://web.archive.org/web/0/https://hmgroup.com/data-privacy-notice"
+      "reason": "fetch: live fetch failed: 404 Client Error: Not Found for url: https://hmgroup.com/data-privacy-notice; wayback fetch failed: exceptions must derive from BaseException"
     },
     {
       "slug": "inditex",
       "ok": true,
       "url": "https://www.inditex.com/itxcomweb/es/legal/privacy-policy",
       "source": "https://www.inditex.com/itxcomweb/es/legal/privacy-policy",
-      "text_chars": 1454,
-      "text_sha256": "63c6f241294ce197ba9045af1c93ca4c9be9f30df1584fced3004b2426f8ebdd",
+      "text_chars": 1407,
+      "text_sha256": "a62b8446a47c88ee14752d84dcfa7cc65c75bf04e0e4455c8fbda1243f07b99b",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -616,7 +531,7 @@
             "cache_path": "/home/newtazer/.llm/cache/04414dc1cce5edd276676c6c35d34174a5c1c619bba80e902990998f5ec9a974.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic commercial statement; not about data protection\"   } ]\n[137 chars total, full response cached at /home/newtazer/.llm/cache/04414dc1cce5edd276676c6c35d34174a5c1c619bba80e902990998f5ec9a974.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic commercial statement; not about data protection\"   } ]\n[137 chars total, full response cached at /home/newtazer/.llm/cache/04414dc1cce5edd276676c6c35d34174a5c1c619bba80e902990998f5ec9a974.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -624,7 +539,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 137,
-            "started_at": "2026-12-07T08:21:31.700712+00:00",
+            "started_at": "2026-12-30T01:39:52.460085+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -645,15 +560,15 @@
       "score": 0.0,
       "risk": "Unknown",
       "flagged": 0,
-      "changed_lines": 4
+      "changed_lines": 0
     },
     {
       "slug": "decathlon",
       "ok": true,
       "url": "https://www.decathlon.com/policies/privacy-policy",
       "source": "https://www.decathlon.com/policies/privacy-policy",
-      "text_chars": 16082,
-      "text_sha256": "a2fc4bde13aa7b4f0c9a2eed4a7f1c54724a111ae927e9705eb64f380fc9e276",
+      "text_chars": 16199,
+      "text_sha256": "8efd1e17f228776d59e4bdf00021f7367846477fdb7e264762a0cebde0d9388a",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -661,87 +576,45 @@
         "error": null,
         "lineage": [
           {
-            "cache_path": "/home/newtazer/.llm/cache/ff28f3208772089b6938e045ea913ae7d24254c67688f97b5943d3cef7bb82aa.json",
+            "cache_path": "/home/newtazer/.llm/cache/c7cc3c1b4b3c679a505958bb24271faff553396201d05b9990be89a9e18ff50e.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[{\"id\":1,\"concern\":true,\"article\":\"Art.5(1)(b) Purpose Limitation\",\"reason\":\"Marketing/advertising beyond service purpose\"},{\"id\":2,\"concern\":true,\"article\":\"Art.6 Lawful Basis\",\"reason\":\"Shares data with partners on their own terms\"},{\"id\":3,\"concern\":true,\"article\":\"Art.44 International Transfers\",\"reason\":\"Transfers data outside user's country\"},{\"id\":4,\"concern\":true,\"article\":\"Art.7 Consent\",...\n[1876 chars total, full response cached at /home/newtazer/.llm/cache/ff28f3208772089b6938e045ea913ae7d24254c67688f97b5943d3cef7bb82aa.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Data used for marketing and advertising beyond service purpose\"   },   {     \"id\": 2,     \"concern\": true,     \"article\": \"Art.13/14 Right to be Informed\",     \"reason\": \"Relies on third-party notices; hidden sharing practices\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.44 In...\n[3011 chars total, full response cached at /home/newtazer/.llm/cache/c7cc3c1b4b3c679a505958bb24271faff553396201d05b9990be89a9e18ff50e.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
             "ok": true,
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
-            "response_chars": 1876,
-            "started_at": "2026-12-07T08:21:32.740001+00:00",
+            "response_chars": 3011,
+            "started_at": "2026-12-30T01:39:53.873188+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
+              "_nim_key_slot": "slot-2:-isV...8g62",
               "_raw_reasoning_field": false,
-              "completion_tokens": 512,
+              "completion_tokens": 907,
               "completion_tokens_details": {
                 "reasoning_tokens": 0
               },
-              "prompt_tokens": 2131,
+              "prompt_tokens": 2097,
               "prompt_tokens_details": {
                 "cached_tokens": 0
               },
-              "total_tokens": 2643
+              "total_tokens": 3004
             }
           }
         ]
       },
-      "score": 0.587,
+      "score": 0.599,
       "risk": "Medium",
-      "flagged": 30,
-      "changed_lines": -4
+      "flagged": 37,
+      "changed_lines": 0
     },
     {
       "slug": "sap",
-      "ok": true,
-      "url": "https://www.sap.com/about/legal/privacy.html",
-      "source": "https://www.sap.com/about/legal/privacy.html",
-      "text_chars": 67255,
-      "text_sha256": "72f14bf70700ca73faddab0fe9a2be66bf69ccac60c3ae42d8d6b34aa9d291dd",
-      "verification": {
-        "enabled": true,
-        "endpoint": "nvidia_nim",
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "error": null,
-        "lineage": [
-          {
-            "cache_path": "/home/newtazer/.llm/cache/3342d6d92626e0ed2df568a578762d090e92fca4c4cabfd76702e31bfe1fd5fe.json",
-            "cost_usd": 0.0,
-            "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\": 1, \"concern\": true, \"article\": \"Art.44 International Transfers\", \"reason\": \"Vague global processing without stated safeguards\"},   {\"id\": 2, \"concern\": true, \"article\": \"Art.44 International Transfers\", \"reason\": \"Transfers outside Malaysia without stated adequacy safeguards\"},   {\"id\": 3, \"concern\": true, \"article\": \"Art.44 International Transfers\", \"reason\": \"Transfers outside Thailan...\n[2415 chars total, full response cached at /home/newtazer/.llm/cache/3342d6d92626e0ed2df568a578762d090e92fca4c4cabfd76702e31bfe1fd5fe.json]\n\n",
-            "job": "research",
-            "ledger_id": null,
-            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-            "ok": true,
-            "prompt_version": "corpus-nim-v2-nemotron",
-            "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
-            "response_chars": 2415,
-            "started_at": "2026-12-07T08:21:34.266928+00:00",
-            "task": "termsguard_corpus_clause_verification",
-            "usage": {
-              "_finish_reason": "stop",
-              "_raw_reasoning_field": false,
-              "completion_tokens": 675,
-              "completion_tokens_details": {
-                "reasoning_tokens": 0
-              },
-              "prompt_tokens": 1929,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 2604
-            }
-          }
-        ]
-      },
-      "score": 0.536,
-      "risk": "Medium",
-      "flagged": 68,
-      "changed_lines": 0
+      "ok": false,
+      "reason": "too little text: 84 chars"
     },
     {
       "slug": "spotify",
@@ -760,7 +633,7 @@
             "cache_path": "/home/newtazer/.llm/cache/c35b48c5fb6f76f2f5576ad3a1dbb083e22568c781a0399f606809371e4b204e.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(e) Storage Limitation\",     \"reason\": \"Retains data longer than necessary after deletion\"   },   {     \"id\": 2,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Partners combine shared data with other sources\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.8 Children's Consent\",    ...\n[2833 chars total, full response cached at /home/newtazer/.llm/cache/c35b48c5fb6f76f2f5576ad3a1dbb083e22568c781a0399f606809371e4b204e.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(e) Storage Limitation\",     \"reason\": \"Retains data longer than necessary after deletion\"   },   {     \"id\": 2,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Partners combine shared data with other sources\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.8 Children's Consent\",    ...\n[2833 chars total, full response cached at /home/newtazer/.llm/cache/c35b48c5fb6f76f2f5576ad3a1dbb083e22568c781a0399f606809371e4b204e.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -768,7 +641,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2833,
-            "started_at": "2026-12-07T08:21:36.518470+00:00",
+            "started_at": "2026-12-30T01:39:56.356708+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -808,7 +681,7 @@
             "cache_path": "/home/newtazer/.llm/cache/a845811efa9d25c7e894b6c7a47752b470b3225b74599c828f6679bb1fdb3b29.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Data sold/shared for advertising beyond service purpose\"   },   {     \"id\": 2,     \"concern\": true,     \"article\": \"Art.44 International Transfers\",     \"reason\": \"Data processed in third countries outside EU\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.7 Consent\",     \"reason...\n[2613 chars total, full response cached at /home/newtazer/.llm/cache/a845811efa9d25c7e894b6c7a47752b470b3225b74599c828f6679bb1fdb3b29.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Data sold/shared for advertising beyond service purpose\"   },   {     \"id\": 2,     \"concern\": true,     \"article\": \"Art.44 International Transfers\",     \"reason\": \"Data processed in third countries outside EU\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.7 Consent\",     \"reason...\n[2613 chars total, full response cached at /home/newtazer/.llm/cache/a845811efa9d25c7e894b6c7a47752b470b3225b74599c828f6679bb1fdb3b29.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -816,7 +689,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2613,
-            "started_at": "2026-12-07T08:21:37.559018+00:00",
+            "started_at": "2026-12-30T01:39:57.649498+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -844,8 +717,8 @@
       "ok": true,
       "url": "https://www.vodafone.com/site-services/privacy-and-cookies",
       "source": "https://www.vodafone.com/site-services/privacy-and-cookies",
-      "text_chars": 16654,
-      "text_sha256": "413f64a762bc306aed657a066833bdf82ca6961ea78099d22480e222faa7cb77",
+      "text_chars": 16656,
+      "text_sha256": "b2d6120d5a0ecc786afd21f78cca13064c21054a932533df5f4d148c1f7e4fc2",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -856,7 +729,7 @@
             "cache_path": "/home/newtazer/.llm/cache/b5fe20e4b42a0e93f5d5014f2a2160fc0361020a1dd0789d5cbb85646ff1bcff.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Tracking and profiling without stated lawful basis\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic commercial security statement\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.32 Security\",     \"reason\": \"Disclaims security responsibility b...\n[2559 chars total, full response cached at /home/newtazer/.llm/cache/b5fe20e4b42a0e93f5d5014f2a2160fc0361020a1dd0789d5cbb85646ff1bcff.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Tracking and profiling without stated lawful basis\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Generic commercial security statement\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.32 Security\",     \"reason\": \"Disclaims security responsibility b...\n[2559 chars total, full response cached at /home/newtazer/.llm/cache/b5fe20e4b42a0e93f5d5014f2a2160fc0361020a1dd0789d5cbb85646ff1bcff.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -864,7 +737,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2559,
-            "started_at": "2026-12-07T08:21:38.362113+00:00",
+            "started_at": "2026-12-30T01:39:58.730176+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -889,51 +762,8 @@
     },
     {
       "slug": "booking",
-      "ok": true,
-      "url": "https://www.booking.com/content/privacy.html",
-      "source": "https://www.booking.com/content/privacy.html",
-      "text_chars": 77615,
-      "text_sha256": "dc02954b5b9d210c9b833a3f3ebcbbb3d0d8c3c954319ac1e80b299fa8b0c12e",
-      "verification": {
-        "enabled": true,
-        "endpoint": "nvidia_nim",
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "error": null,
-        "lineage": [
-          {
-            "cache_path": "/home/newtazer/.llm/cache/8c62fe628c1441e2e38382dccea2c0f027c65e69ff0febb225e203247f970091.json",
-            "cost_usd": 0.0,
-            "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Cross-session device tracking beyond service purpose\"   },   {     \"id\": 2,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\",     \"reason\": \"Shares personal data with unspecified third parties\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Lim...\n[2962 chars total, full response cached at /home/newtazer/.llm/cache/8c62fe628c1441e2e38382dccea2c0f027c65e69ff0febb225e203247f970091.json]\n\n",
-            "job": "research",
-            "ledger_id": null,
-            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-            "ok": true,
-            "prompt_version": "corpus-nim-v2-nemotron",
-            "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
-            "response_chars": 2962,
-            "started_at": "2026-12-07T08:21:40.189485+00:00",
-            "task": "termsguard_corpus_clause_verification",
-            "usage": {
-              "_finish_reason": "stop",
-              "_raw_reasoning_field": false,
-              "completion_tokens": 899,
-              "completion_tokens_details": {
-                "reasoning_tokens": 0
-              },
-              "prompt_tokens": 2004,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 2903
-            }
-          }
-        ]
-      },
-      "score": 0.511,
-      "risk": "Medium",
-      "flagged": 140,
-      "changed_lines": 0
+      "ok": false,
+      "reason": "too little text: 0 chars"
     },
     {
       "slug": "telefonica",
@@ -952,7 +782,7 @@
             "cache_path": "/home/newtazer/.llm/cache/7d94b06e0801bfae406923ddeec6a2cb8bfca33b4ea4feaf38a516dc52c9cae5.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\":1,\"concern\":false,\"article\":\"\",\"reason\":\"Navigational question about data recipients, not a clause\"},   {\"id\":2,\"concern\":false,\"article\":\"\",\"reason\":\"Commits to EEA processing, avoids international transfers\"},   {\"id\":3,\"concern\":false,\"article\":\"\",\"reason\":\"Specifies SCC safeguards for necessary transfers\"},   {\"id\":4,\"concern\":false,\"article\":\"\",\"reason\":\"Commits to applicable law an...\n[2030 chars total, full response cached at /home/newtazer/.llm/cache/7d94b06e0801bfae406923ddeec6a2cb8bfca33b4ea4feaf38a516dc52c9cae5.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {\"id\":1,\"concern\":false,\"article\":\"\",\"reason\":\"Navigational question about data recipients, not a clause\"},   {\"id\":2,\"concern\":false,\"article\":\"\",\"reason\":\"Commits to EEA processing, avoids international transfers\"},   {\"id\":3,\"concern\":false,\"article\":\"\",\"reason\":\"Specifies SCC safeguards for necessary transfers\"},   {\"id\":4,\"concern\":false,\"article\":\"\",\"reason\":\"Commits to applicable law an...\n[2030 chars total, full response cached at /home/newtazer/.llm/cache/7d94b06e0801bfae406923ddeec6a2cb8bfca33b4ea4feaf38a516dc52c9cae5.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -960,7 +790,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2030,
-            "started_at": "2026-12-07T08:21:41.875426+00:00",
+            "started_at": "2026-12-30T01:40:01.513932+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -985,52 +815,8 @@
     },
     {
       "slug": "orange",
-      "ok": true,
-      "url": "https://www.orange.com/en/privacy-policy",
-      "source": "https://www.orange.com/en/privacy-policy",
-      "text_chars": 269,
-      "text_sha256": "dc4bc398a3a44c9ee69a8425bfdcb1bfe1df1247e9c7817703af80d483823a1e",
-      "verification": {
-        "enabled": true,
-        "endpoint": "nvidia_nim",
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "error": null,
-        "lineage": [
-          {
-            "cache_path": "/home/newtazer/.llm/cache/8a6ec3acde7ca29729ddda69a86a98fcbcd4cc36d032ed0b3f8d205544cb8155.json",
-            "cost_usd": 0.0,
-            "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[ledger id=102270]\n[   {     \"id\": 1,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Browser cookie instruction; not a GDPR clause.\"   } ]\n[128 chars total, full response cached at /home/newtazer/.llm/cache/8a6ec3acde7ca29729ddda69a86a98fcbcd4cc36d032ed0b3f8d205544cb8155.json]\n\n",
-            "job": "research",
-            "ledger_id": 102270,
-            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-            "ok": true,
-            "prompt_version": "corpus-nim-v2-nemotron",
-            "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
-            "response_chars": 128,
-            "started_at": "2026-12-07T08:21:42.342604+00:00",
-            "task": "termsguard_corpus_clause_verification",
-            "usage": {
-              "_finish_reason": "stop",
-              "_nim_key_slot": "slot-3:IhOR...jCtf",
-              "_raw_reasoning_field": false,
-              "completion_tokens": 41,
-              "completion_tokens_details": {
-                "reasoning_tokens": 0
-              },
-              "prompt_tokens": 1312,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 1353
-            }
-          }
-        ]
-      },
-      "score": 0.0,
-      "risk": "Unknown",
-      "flagged": 0,
-      "changed_lines": -61
+      "ok": false,
+      "reason": "fetch: live fetch failed: 404 Client Error: Not Found for url: https://www.orange.com/en/privacy-policy; wayback fetch failed: exceptions must derive from BaseException"
     },
     {
       "slug": "adyen",
@@ -1049,7 +835,7 @@
             "cache_path": "/home/newtazer/.llm/cache/28a5fc71fa3cb84b1e2aab7b7a8b4f4a3af6d50f907b9af1679a373b2a498755.json",
             "cost_usd": 0.0,
             "endpoint": "nvidia_nim",
-            "gateway_output": "[daily headroom: $1.2020 spent today, $6.7980 left of $8.00]\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.13/14 Right to be Informed\",     \"reason\": \"Truncated clause, lacks transparency on third-party data sharing\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Respects user opt-out via Global Privacy Control mechanism\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\", ...\n[2985 chars total, full response cached at /home/newtazer/.llm/cache/28a5fc71fa3cb84b1e2aab7b7a8b4f4a3af6d50f907b9af1679a373b2a498755.json]\n\n",
+            "gateway_output": "[research free-only] research nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b -> free nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim (models.json allow_paid=false)\n[routing job=research -> nvidia/nemotron-3.5-super-vl-120b-a12b on nvidia_nim, est~0.000cr]\n[cache hit]\n[   {     \"id\": 1,     \"concern\": true,     \"article\": \"Art.13/14 Right to be Informed\",     \"reason\": \"Truncated clause, lacks transparency on third-party data sharing\"   },   {     \"id\": 2,     \"concern\": false,     \"article\": \"\",     \"reason\": \"Respects user opt-out via Global Privacy Control mechanism\"   },   {     \"id\": 3,     \"concern\": true,     \"article\": \"Art.5(1)(b) Purpose Limitation\", ...\n[2985 chars total, full response cached at /home/newtazer/.llm/cache/28a5fc71fa3cb84b1e2aab7b7a8b4f4a3af6d50f907b9af1679a373b2a498755.json]\n\n",
             "job": "research",
             "ledger_id": null,
             "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -1057,7 +843,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2985,
-            "started_at": "2026-12-07T08:21:44.541751+00:00",
+            "started_at": "2026-12-30T01:40:50.203417+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",

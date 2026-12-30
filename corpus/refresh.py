@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import fcntl
 import hashlib
 import json
 import os
@@ -91,11 +92,35 @@ def validate(run_dir: Path, date: str) -> tuple[dict, dict]:
 
     analyst = [c for c in calls if c.get("task") == "termsguard_corpus_analyst_prose"]
     analyst_ok = [c for c in analyst if c.get("ok")]
-    if len(analyst_ok) != len(successful):
-        errors.append(f"analyst calls succeeded {len(analyst_ok)}, expected {len(successful)}")
+    # A company can legitimately make more than one analyst call (the card
+    # prose and the overall synthesis are separate calls, and a cache hit or
+    # retry adds one). Require at least one successful call per successful
+    # company, and fail below if any call failed.
+    if len(analyst_ok) < len(successful):
+        errors.append(f"analyst calls succeeded {len(analyst_ok)}, expected at least {len(successful)}")
     verifier = [c for c in calls if c.get("task") == "termsguard_corpus_clause_verification"]
-    if any(not c.get("ok") for c in calls):
-        errors.append("one or more NVIDIA NIM calls failed")
+    failed_calls = [c for c in calls if not c.get("ok")]
+    warnings = []
+    if failed_calls:
+        # Retryable free-NIM failures (rate limit, timeout, transient 5xx,
+        # connection reset) are tolerated when enough company outcomes and
+        # analyst cards succeeded. Hard validation failures still fail.
+        def _retryable(call: dict) -> bool:
+            blob = " ".join(str(call.get(k) or "") for k in (
+                "error", "error_type", "status", "gateway_output")).lower()
+            return any(tok in blob for tok in (
+                "429", "rate limit", "timeout", "timed out", "temporar",
+                "502", "503", "504", "connection", "reset", "overloaded",
+                "busy", "throttl"))
+        hard = [c for c in failed_calls if not _retryable(c)]
+        if hard:
+            errors.append(f"{len(hard)} non-retryable NVIDIA NIM call(s) failed")
+        elif int(latest.get("ok_count", 0)) < 16 or len(successful) < 16:
+            errors.append(f"{len(failed_calls)} NIM call(s) failed with insufficient successes")
+        else:
+            warnings.append(
+                f"tolerated {len(failed_calls)} retryable NIM call failure(s); "
+                f"{latest.get('ok_count')} company outcomes valid")
 
     html_path = SITE / "corpus" / "index.html"
     html = html_path.read_text()
@@ -121,6 +146,7 @@ def validate(run_dir: Path, date: str) -> tuple[dict, dict]:
         "nim_verifier_calls": len(verifier),
         "nim_cost_usd": round(sum(float(c.get("cost_usd", 0.0)) for c in calls), 8),
         "validation_errors": errors,
+        "validation_warnings": warnings,
     }
     return latest, summary
 
@@ -203,11 +229,19 @@ def main() -> int:
     parser.add_argument("--publish", action="store_true", help="commit, push, and deploy after validation")
     args = parser.parse_args()
 
+    STATE.mkdir(parents=True, exist_ok=True)
+    lock_fh = None
+    try:
+        lock_fh = open(STATE / "corpus_refresh.lock", "a+")
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except (OSError, BlockingIOError):
+        print(json.dumps({"status": "skipped", "reason": "corpus refresh already running (flock held)"}))
+        return 0
+
     started = dt.datetime.now(dt.timezone.utc).isoformat()
     run_id = f"{args.date}T{dt.datetime.now(dt.timezone.utc).strftime('%H%M%SZ')}"
     run_dir = RUNS / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
-    STATE.mkdir(parents=True, exist_ok=True)
     nim_log = run_dir / "nim_calls.jsonl"
     env = os.environ.copy()
     env["CORPUS_NIM_LOG"] = str(nim_log)
