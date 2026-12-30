@@ -2,7 +2,7 @@
   "fetched_at": "2026-12-30",
   "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010",
   "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010",
-  "text_sha256": "8031c3265271bec9a05eba362d3f334aaf586b3c44d72879bfabe11f8ecf5274",
+  "text_sha256": "0a531a2ffbf81bba59436fb6073bcf44959dabb23c411f2d0e9b4b807229b08b",
   "summary": {
     "risk_level": "Medium",
     "clauses_analyzed": 54,
@@ -15,7 +15,7 @@
     "summary": "Medium risk: 4 potential concern(s) flagged across 54 clauses for human review. Key items \u2014 Data from other sources, hidden practices; Cookie identifiers without explicit consent; Passive tracking via scrolls and clicks.",
     "classification_method": "gdpr_semantic_cosine_similarity + llm_verify",
     "processing_seconds": 0,
-    "changed_lines": 0,
+    "changed_lines": 163,
     "prior_snapshot": "2026-12-29"
   },
   "non_ethical_points": [
@@ -650,7 +650,7 @@
         "prompt_version": "corpus-nim-v2-nemotron",
         "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
         "response_chars": 2000,
-        "started_at": "2026-12-30T08:20:40.959744+00:00",
+        "started_at": "2026-12-30T15:46:15.403225+00:00",
         "task": "termsguard_corpus_clause_verification",
         "usage": {
           "_finish_reason": "stop",

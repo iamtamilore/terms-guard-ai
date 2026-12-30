@@ -2,7 +2,7 @@
   "fetched_at": "2026-12-30",
   "source": "https://privacy.microsoft.com/privacystatement",
   "url": "https://privacy.microsoft.com/privacystatement",
-  "text_sha256": "0b78762120c0dfbb4fde6a8d0607414a14b2acabf0282dea8a4c364ad5394fd7",
+  "text_sha256": "f8fc553851256828b0720a314073b4aacc52f74997ff1563f81db0b31b2cad1e",
   "summary": {
     "risk_level": "Medium",
     "clauses_analyzed": 1446,
@@ -14566,7 +14566,7 @@
         "prompt_version": "corpus-nim-v2-nemotron",
         "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
         "response_chars": 2232,
-        "started_at": "2026-12-30T08:20:39.084228+00:00",
+        "started_at": "2026-12-30T15:46:13.319287+00:00",
         "task": "termsguard_corpus_clause_verification",
         "usage": {
           "_finish_reason": "stop",
