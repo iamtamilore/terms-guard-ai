@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
-  "started_at": "2026-12-30T01:40:50.867418+00:00",
-  "elapsed_seconds": 235.8,
+  "started_at": "2026-12-30T08:25:57.193203+00:00",
+  "elapsed_seconds": 355.0,
   "ok_count": 17,
   "failed_count": 7,
   "total_count": 24,
@@ -36,7 +36,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2691,
-            "started_at": "2026-12-30T01:37:09.713009+00:00",
+            "started_at": "2026-12-30T08:20:31.769415+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -90,7 +90,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 325,
-            "started_at": "2026-12-30T01:37:11.373247+00:00",
+            "started_at": "2026-12-30T08:20:33.805866+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -119,7 +119,7 @@
       "url": "https://privacy.microsoft.com/privacystatement",
       "source": "https://privacy.microsoft.com/privacystatement",
       "text_chars": 211156,
-      "text_sha256": "37422784263990ccb51a1ec1c34e5ca186e625a1bf23144fa5de5b60b8ed5d9e",
+      "text_sha256": "0b78762120c0dfbb4fde6a8d0607414a14b2acabf0282dea8a4c364ad5394fd7",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -138,7 +138,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2232,
-            "started_at": "2026-12-30T01:37:16.179849+00:00",
+            "started_at": "2026-12-30T08:20:39.084228+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -166,8 +166,8 @@
       "ok": true,
       "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010",
       "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010",
-      "text_chars": 26010,
-      "text_sha256": "ca51857e702b24b0f78f18294fbf9107a115a9b1b662182316bc8028e713836f",
+      "text_chars": 25997,
+      "text_sha256": "8031c3265271bec9a05eba362d3f334aaf586b3c44d72879bfabe11f8ecf5274",
       "verification": {
         "enabled": true,
         "endpoint": "nvidia_nim",
@@ -186,7 +186,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2000,
-            "started_at": "2026-12-30T01:37:17.790778+00:00",
+            "started_at": "2026-12-30T08:20:40.959744+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -208,7 +208,7 @@
       "score": 0.479,
       "risk": "Medium",
       "flagged": 8,
-      "changed_lines": 2
+      "changed_lines": 0
     },
     {
       "slug": "tiktok",
@@ -235,7 +235,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2185,
-            "started_at": "2026-12-30T01:37:20.661448+00:00",
+            "started_at": "2026-12-30T08:20:44.187931+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -284,7 +284,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2360,
-            "started_at": "2026-12-30T01:37:21.959124+00:00",
+            "started_at": "2026-12-30T08:20:45.588759+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -337,7 +337,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 661,
-            "started_at": "2026-12-30T01:38:11.784766+00:00",
+            "started_at": "2026-12-30T08:21:35.309773+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -385,7 +385,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2018,
-            "started_at": "2026-12-30T01:38:13.399822+00:00",
+            "started_at": "2026-12-30T08:21:37.886669+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -438,7 +438,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 989,
-            "started_at": "2026-12-30T01:39:01.139595+00:00",
+            "started_at": "2026-12-30T08:22:26.089665+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -486,7 +486,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2086,
-            "started_at": "2026-12-30T01:39:02.709523+00:00",
+            "started_at": "2026-12-30T08:22:29.238937+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -512,7 +512,7 @@
     {
       "slug": "hm",
       "ok": false,
-      "reason": "fetch: live fetch failed: 404 Client Error: Not Found for url: https://hmgroup.com/data-privacy-notice; wayback fetch failed: exceptions must derive from BaseException"
+      "reason": "fetch: live fetch failed: HTTPSConnectionPool(host='hmgroup.com', port=443): Read timed out. (read timeout=30); wayback fetch failed: exceptions must derive from BaseException"
     },
     {
       "slug": "inditex",
@@ -539,7 +539,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 137,
-            "started_at": "2026-12-30T01:39:52.460085+00:00",
+            "started_at": "2026-12-30T08:24:48.520894+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -587,7 +587,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 3011,
-            "started_at": "2026-12-30T01:39:53.873188+00:00",
+            "started_at": "2026-12-30T08:24:52.447055+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -641,7 +641,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2833,
-            "started_at": "2026-12-30T01:39:56.356708+00:00",
+            "started_at": "2026-12-30T08:24:57.089392+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -689,7 +689,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2613,
-            "started_at": "2026-12-30T01:39:57.649498+00:00",
+            "started_at": "2026-12-30T08:24:59.526297+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -737,7 +737,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2559,
-            "started_at": "2026-12-30T01:39:58.730176+00:00",
+            "started_at": "2026-12-30T08:25:01.004388+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -790,7 +790,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2030,
-            "started_at": "2026-12-30T01:40:01.513932+00:00",
+            "started_at": "2026-12-30T08:25:03.685426+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",
@@ -843,7 +843,7 @@
             "prompt_version": "corpus-nim-v2-nemotron",
             "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
             "response_chars": 2985,
-            "started_at": "2026-12-30T01:40:50.203417+00:00",
+            "started_at": "2026-12-30T08:25:55.488750+00:00",
             "task": "termsguard_corpus_clause_verification",
             "usage": {
               "_finish_reason": "stop",

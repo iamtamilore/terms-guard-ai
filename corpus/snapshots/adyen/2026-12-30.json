@@ -1027,7 +1027,7 @@
         "prompt_version": "corpus-nim-v2-nemotron",
         "purpose": "Verify TermsGuard corpus clauses with free NVIDIA NIM",
         "response_chars": 2985,
-        "started_at": "2026-12-30T01:40:50.203417+00:00",
+        "started_at": "2026-12-30T08:25:55.488750+00:00",
         "task": "termsguard_corpus_clause_verification",
         "usage": {
           "_finish_reason": "stop",
